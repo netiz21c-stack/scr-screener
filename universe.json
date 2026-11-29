@@ -1,0 +1,6887 @@
+{
+ "generated_at": "2026-11-29T23:48:57Z",
+ "sources": {
+  "us": [
+   "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+   "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies"
+  ],
+  "kr": [
+   "https://en.wikipedia.org/wiki/KOSPI_200",
+   "https://m.stock.naver.com/api/stock/{code}/basic (한글명)"
+  ]
+ },
+ "counts": {
+  "us": 518,
+  "kr": 200
+ },
+ "us": [
+  {
+   "symbol": "MMM",
+   "name": "3M",
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AOS",
+   "name": "A. O. Smith",
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ABT",
+   "name": "Abbott Laboratories",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ABBV",
+   "name": "AbbVie",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ACN",
+   "name": "Accenture",
+   "sector": "Information Technology",
+   "industry": "IT Consulting & Other Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ADBE",
+   "name": "Adobe Inc.",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "AES",
+   "name": "AES Corporation",
+   "sector": "Utilities",
+   "industry": "Independent Power Producers & Energy Traders",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AFL",
+   "name": "Aflac",
+   "sector": "Financials",
+   "industry": "Life & Health Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "A",
+   "name": "Agilent Technologies",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "APD",
+   "name": "Air Products",
+   "sector": "Materials",
+   "industry": "Industrial Gases",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ABNB",
+   "name": "Airbnb",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "AKAM",
+   "name": "Akamai Technologies",
+   "sector": "Information Technology",
+   "industry": "Internet Services & Infrastructure",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ALB",
+   "name": "Albemarle Corporation",
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ARE",
+   "name": "Alexandria Real Estate Equities",
+   "sector": "Real Estate",
+   "industry": "Office REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ALGN",
+   "name": "Align Technology",
+   "sector": "Health Care",
+   "industry": "Health Care Supplies",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ALLE",
+   "name": "Allegion",
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LNT",
+   "name": "Alliant Energy",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ALL",
+   "name": "Allstate",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc. (Class A)",
+   "sector": "Communication Services",
+   "industry": "Interactive Media & Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "GOOG",
+   "name": "Alphabet Inc. (Class C)",
+   "sector": "Communication Services",
+   "industry": "Interactive Media & Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MO",
+   "name": "Altria",
+   "sector": "Consumer Staples",
+   "industry": "Tobacco",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AMZN",
+   "name": "Amazon",
+   "sector": "Consumer Discretionary",
+   "industry": "Broadline Retail",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "AMCR",
+   "name": "Amcor",
+   "sector": "Materials",
+   "industry": "Paper & Plastic Packaging Products & Materials",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AEE",
+   "name": "Ameren",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AEP",
+   "name": "American Electric Power",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "AXP",
+   "name": "American Express",
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AIG",
+   "name": "American International Group",
+   "sector": "Financials",
+   "industry": "Multi-line Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AMT",
+   "name": "American Tower",
+   "sector": "Real Estate",
+   "industry": "Telecom Tower REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AWK",
+   "name": "American Water Works",
+   "sector": "Utilities",
+   "industry": "Water Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AMP",
+   "name": "Ameriprise Financial",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AME",
+   "name": "Ametek",
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AMGN",
+   "name": "Amgen",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "APH",
+   "name": "Amphenol",
+   "sector": "Information Technology",
+   "industry": "Electronic Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ADI",
+   "name": "Analog Devices",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "AON",
+   "name": "Aon plc",
+   "sector": "Financials",
+   "industry": "Insurance Brokers",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "APA",
+   "name": "APA Corporation",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "APO",
+   "name": "Apollo Global Management",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "AMAT",
+   "name": "Applied Materials",
+   "sector": "Information Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "APP",
+   "name": "AppLovin",
+   "sector": "Communication Services",
+   "industry": "Advertising",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "APTV",
+   "name": "Aptiv",
+   "sector": "Consumer Discretionary",
+   "industry": "Automotive Parts & Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ACGL",
+   "name": "Arch Capital Group",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ADM",
+   "name": "Archer Daniels Midland",
+   "sector": "Consumer Staples",
+   "industry": "Agricultural Products & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ARES",
+   "name": "Ares Management",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ANET",
+   "name": "Arista Networks",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AJG",
+   "name": "Arthur J. Gallagher & Co.",
+   "sector": "Financials",
+   "industry": "Insurance Brokers",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AIZ",
+   "name": "Assurant",
+   "sector": "Financials",
+   "industry": "Multi-line Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "T",
+   "name": "AT&T",
+   "sector": "Communication Services",
+   "industry": "Integrated Telecommunication Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ATO",
+   "name": "Atmos Energy",
+   "sector": "Utilities",
+   "industry": "Gas Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ADSK",
+   "name": "Autodesk",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "ADP",
+   "name": "Automatic Data Processing",
+   "sector": "Industrials",
+   "industry": "Human Resource & Employment Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "AZO",
+   "name": "AutoZone",
+   "sector": "Consumer Discretionary",
+   "industry": "Automotive Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AVY",
+   "name": "Avery Dennison",
+   "sector": "Materials",
+   "industry": "Paper & Plastic Packaging Products & Materials",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AXON",
+   "name": "Axon Enterprise",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "BKR",
+   "name": "Baker Hughes",
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "BALL",
+   "name": "Ball Corporation",
+   "sector": "Materials",
+   "industry": "Metal, Glass & Plastic Containers",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BAC",
+   "name": "Bank of America",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BAX",
+   "name": "Baxter International",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BDX",
+   "name": "Becton Dickinson",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BRK-B",
+   "name": "Berkshire Hathaway",
+   "sector": "Financials",
+   "industry": "Multi-Sector Holdings",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BBY",
+   "name": "Best Buy",
+   "sector": "Consumer Discretionary",
+   "industry": "Computer & Electronics Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TECH",
+   "name": "Bio-Techne",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BIIB",
+   "name": "Biogen",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BLK",
+   "name": "BlackRock",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BX",
+   "name": "Blackstone Inc.",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "XYZ",
+   "name": "Block, Inc.",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BE",
+   "name": "Bloom Energy",
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BNY",
+   "name": "BNY Mellon",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BA",
+   "name": "Boeing",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BKNG",
+   "name": "Booking Holdings",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "BSX",
+   "name": "Boston Scientific",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BMY",
+   "name": "Bristol Myers Squibb",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "AVGO",
+   "name": "Broadcom",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "BR",
+   "name": "Broadridge Financial Solutions",
+   "sector": "Industrials",
+   "industry": "Data Processing & Outsourced Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BRO",
+   "name": "Brown & Brown",
+   "sector": "Financials",
+   "industry": "Insurance Brokers",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BF-B",
+   "name": "Brown–Forman",
+   "sector": "Consumer Staples",
+   "industry": "Distillers & Vintners",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BG",
+   "name": "Bunge Global",
+   "sector": "Consumer Staples",
+   "industry": "Agricultural Products & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BXP",
+   "name": "BXP, Inc.",
+   "sector": "Real Estate",
+   "industry": "Office REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CHRW",
+   "name": "C.H. Robinson",
+   "sector": "Industrials",
+   "industry": "Air Freight & Logistics",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CDNS",
+   "name": "Cadence Design Systems",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "CPT",
+   "name": "Camden Property Trust",
+   "sector": "Real Estate",
+   "industry": "Multi-Family Residential REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "COF",
+   "name": "Capital One",
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CAH",
+   "name": "Cardinal Health",
+   "sector": "Health Care",
+   "industry": "Health Care Distributors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CCL",
+   "name": "Carnival Corporation",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CARR",
+   "name": "Carrier Global",
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CVNA",
+   "name": "Carvana",
+   "sector": "Consumer Discretionary",
+   "industry": "Automotive Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CASY",
+   "name": "Casey's",
+   "sector": "Consumer Staples",
+   "industry": "Food Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CAT",
+   "name": "Caterpillar Inc.",
+   "sector": "Industrials",
+   "industry": "Construction Machinery & Heavy Transportation Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CBOE",
+   "name": "Cboe Global Markets",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CBRE",
+   "name": "CBRE Group",
+   "sector": "Real Estate",
+   "industry": "Real Estate Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CDW",
+   "name": "CDW Corporation",
+   "sector": "Information Technology",
+   "industry": "Technology Distributors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "COR",
+   "name": "Cencora",
+   "sector": "Health Care",
+   "industry": "Health Care Distributors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CNC",
+   "name": "Centene Corporation",
+   "sector": "Health Care",
+   "industry": "Managed Health Care",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CNP",
+   "name": "CenterPoint Energy",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CF",
+   "name": "CF Industries",
+   "sector": "Materials",
+   "industry": "Fertilizers & Agricultural Chemicals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CRL",
+   "name": "Charles River Laboratories",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SCHW",
+   "name": "Charles Schwab Corporation",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CHTR",
+   "name": "Charter Communications",
+   "sector": "Communication Services",
+   "industry": "Cable & Satellite",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CVX",
+   "name": "Chevron Corporation",
+   "sector": "Energy",
+   "industry": "Integrated Oil & Gas",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CMG",
+   "name": "Chipotle Mexican Grill",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CB",
+   "name": "Chubb Limited",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CHD",
+   "name": "Church & Dwight",
+   "sector": "Consumer Staples",
+   "industry": "Household Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CIEN",
+   "name": "Ciena",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CI",
+   "name": "Cigna",
+   "sector": "Health Care",
+   "industry": "Health Care Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CINF",
+   "name": "Cincinnati Financial",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CTAS",
+   "name": "Cintas",
+   "sector": "Industrials",
+   "industry": "Diversified Support Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "CSCO",
+   "name": "Cisco",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "C",
+   "name": "Citigroup",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CFG",
+   "name": "Citizens Financial Group",
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CLX",
+   "name": "Clorox",
+   "sector": "Consumer Staples",
+   "industry": "Household Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CME",
+   "name": "CME Group",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CMS",
+   "name": "CMS Energy",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "KO",
+   "name": "Coca-Cola Company (The)",
+   "sector": "Consumer Staples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CTSH",
+   "name": "Cognizant",
+   "sector": "Information Technology",
+   "industry": "IT Consulting & Other Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "COHR",
+   "name": "Coherent Corp.",
+   "sector": "Information Technology",
+   "industry": "Electronic Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "COIN",
+   "name": "Coinbase",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CL",
+   "name": "Colgate-Palmolive",
+   "sector": "Consumer Staples",
+   "industry": "Household Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CMCSA",
+   "name": "Comcast",
+   "sector": "Communication Services",
+   "industry": "Cable & Satellite",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "FIX",
+   "name": "Comfort Systems USA",
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "COP",
+   "name": "ConocoPhillips",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ED",
+   "name": "Consolidated Edison",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "STZ",
+   "name": "Constellation Brands",
+   "sector": "Consumer Staples",
+   "industry": "Distillers & Vintners",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CEG",
+   "name": "Constellation Energy",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "COO",
+   "name": "Cooper Companies (The)",
+   "sector": "Health Care",
+   "industry": "Health Care Supplies",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CPRT",
+   "name": "Copart",
+   "sector": "Industrials",
+   "industry": "Diversified Support Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "GLW",
+   "name": "Corning Inc.",
+   "sector": "Information Technology",
+   "industry": "Electronic Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CPAY",
+   "name": "Corpay",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CSGP",
+   "name": "CoStar Group",
+   "sector": "Real Estate",
+   "industry": "Real Estate Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "COST",
+   "name": "Costco",
+   "sector": "Consumer Staples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "CRH",
+   "name": "CRH plc",
+   "sector": "Materials",
+   "industry": "Construction Materials",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CRWD",
+   "name": "CrowdStrike",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "CCI",
+   "name": "Crown Castle",
+   "sector": "Real Estate",
+   "industry": "Telecom Tower REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CSX",
+   "name": "CSX Corporation",
+   "sector": "Industrials",
+   "industry": "Rail Transportation",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "CMI",
+   "name": "Cummins",
+   "sector": "Industrials",
+   "industry": "Construction Machinery & Heavy Transportation Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CVS",
+   "name": "CVS Health",
+   "sector": "Health Care",
+   "industry": "Health Care Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DHR",
+   "name": "Danaher Corporation",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DRI",
+   "name": "Darden Restaurants",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DDOG",
+   "name": "Datadog",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "DVA",
+   "name": "DaVita",
+   "sector": "Health Care",
+   "industry": "Health Care Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DECK",
+   "name": "Deckers Brands",
+   "sector": "Consumer Discretionary",
+   "industry": "Footwear",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DE",
+   "name": "Deere & Company",
+   "sector": "Industrials",
+   "industry": "Agricultural & Farm Machinery",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DELL",
+   "name": "Dell Technologies",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DAL",
+   "name": "Delta Air Lines",
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DVN",
+   "name": "Devon Energy",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DXCM",
+   "name": "Dexcom",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "FANG",
+   "name": "Diamondback Energy",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "DLR",
+   "name": "Digital Realty",
+   "sector": "Real Estate",
+   "industry": "Data Center REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DG",
+   "name": "Dollar General",
+   "sector": "Consumer Staples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DLTR",
+   "name": "Dollar Tree",
+   "sector": "Consumer Staples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "D",
+   "name": "Dominion Energy",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DPZ",
+   "name": "Domino's",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DASH",
+   "name": "DoorDash",
+   "sector": "Consumer Discretionary",
+   "industry": "Specialized Consumer Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "DOV",
+   "name": "Dover Corporation",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DOW",
+   "name": "Dow Inc.",
+   "sector": "Materials",
+   "industry": "Commodity Chemicals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DHI",
+   "name": "D. R. Horton",
+   "sector": "Consumer Discretionary",
+   "industry": "Homebuilding",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DTE",
+   "name": "DTE Energy",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DUK",
+   "name": "Duke Energy",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DD",
+   "name": "DuPont",
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ETN",
+   "name": "Eaton Corporation",
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EBAY",
+   "name": "eBay Inc.",
+   "sector": "Consumer Discretionary",
+   "industry": "Broadline Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ECHO",
+   "name": "EchoStar",
+   "sector": "Communication Services",
+   "industry": "Wireless Telecommunication Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ECL",
+   "name": "Ecolab",
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EIX",
+   "name": "Edison International",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EW",
+   "name": "Edwards Lifesciences",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ELV",
+   "name": "Elevance Health",
+   "sector": "Health Care",
+   "industry": "Managed Health Care",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EME",
+   "name": "Emcor",
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EMR",
+   "name": "Emerson Electric",
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ETR",
+   "name": "Entergy",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EOG",
+   "name": "EOG Resources",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EQT",
+   "name": "EQT Corporation",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EFX",
+   "name": "Equifax",
+   "sector": "Industrials",
+   "industry": "Research & Consulting Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EQIX",
+   "name": "Equinix",
+   "sector": "Real Estate",
+   "industry": "Data Center REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ERIE",
+   "name": "Erie Indemnity",
+   "sector": "Financials",
+   "industry": "Insurance Brokers",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ESS",
+   "name": "Essex Property Trust",
+   "sector": "Real Estate",
+   "industry": "Multi-Family Residential REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EL",
+   "name": "Estée Lauder Companies (The)",
+   "sector": "Consumer Staples",
+   "industry": "Personal Care Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EG",
+   "name": "Everest Group",
+   "sector": "Financials",
+   "industry": "Reinsurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EVRG",
+   "name": "Evergy",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "P",
+   "name": "Everpure",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ES",
+   "name": "Eversource Energy",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EXC",
+   "name": "Exelon",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "EXE",
+   "name": "Expand Energy",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EXPE",
+   "name": "Expedia Group",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EXPD",
+   "name": "Expeditors International",
+   "sector": "Industrials",
+   "industry": "Air Freight & Logistics",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "EXR",
+   "name": "Extra Space Storage",
+   "sector": "Real Estate",
+   "industry": "Self-Storage REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "XOM",
+   "name": "ExxonMobil",
+   "sector": "Energy",
+   "industry": "Integrated Oil & Gas",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FFIV",
+   "name": "F5, Inc.",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FDS",
+   "name": "FactSet",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FICO",
+   "name": "Fair Isaac",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FAST",
+   "name": "Fastenal",
+   "sector": "Industrials",
+   "industry": "Trading Companies & Distributors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "FRT",
+   "name": "Federal Realty Investment Trust",
+   "sector": "Real Estate",
+   "industry": "Retail REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FDX",
+   "name": "FedEx",
+   "sector": "Industrials",
+   "industry": "Air Freight & Logistics",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FDXF",
+   "name": "FedEx Freight",
+   "sector": "Industrials",
+   "industry": "Cargo Ground Transportation",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FERG",
+   "name": "Ferguson Enterprises",
+   "sector": "Industrials",
+   "industry": "Trading Companies & Distributors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FIS",
+   "name": "Fidelity National Information Services",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FITB",
+   "name": "Fifth Third Bancorp",
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FSLR",
+   "name": "First Solar",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FE",
+   "name": "FirstEnergy",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FISV",
+   "name": "Fiserv",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FLEX",
+   "name": "Flex Ltd.",
+   "sector": "Information Technology",
+   "industry": "Electronic Manufacturing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "F",
+   "name": "Ford Motor Company",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobile Manufacturers",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FTNT",
+   "name": "Fortinet",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "FTV",
+   "name": "Fortive",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FOXA",
+   "name": "Fox Corporation (Class A)",
+   "sector": "Communication Services",
+   "industry": "Broadcasting",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FOX",
+   "name": "Fox Corporation (Class B)",
+   "sector": "Communication Services",
+   "industry": "Broadcasting",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "BEN",
+   "name": "Franklin Resources",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "FCX",
+   "name": "Freeport-McMoRan",
+   "sector": "Materials",
+   "industry": "Copper",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GRMN",
+   "name": "Garmin",
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Electronics",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "IT",
+   "name": "Gartner",
+   "sector": "Information Technology",
+   "industry": "IT Consulting & Other Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GE",
+   "name": "GE Aerospace",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GEHC",
+   "name": "GE HealthCare",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "GEV",
+   "name": "GE Vernova",
+   "sector": "Industrials",
+   "industry": "Heavy Electrical Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GEN",
+   "name": "Gen Digital",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GNRC",
+   "name": "Generac",
+   "sector": "Industrials",
+   "industry": "Heavy Electrical Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GD",
+   "name": "General Dynamics",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GIS",
+   "name": "General Mills",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GM",
+   "name": "General Motors",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobile Manufacturers",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GPC",
+   "name": "Genuine Parts Company",
+   "sector": "Consumer Discretionary",
+   "industry": "Distributors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GILD",
+   "name": "Gilead Sciences",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "GPN",
+   "name": "Global Payments",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GL",
+   "name": "Globe Life",
+   "sector": "Financials",
+   "industry": "Life & Health Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GDDY",
+   "name": "GoDaddy",
+   "sector": "Information Technology",
+   "industry": "Internet Services & Infrastructure",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GS",
+   "name": "Goldman Sachs",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HAL",
+   "name": "Halliburton",
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HIG",
+   "name": "Hartford (The)",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HAS",
+   "name": "Hasbro",
+   "sector": "Consumer Discretionary",
+   "industry": "Leisure Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HCA",
+   "name": "HCA Healthcare",
+   "sector": "Health Care",
+   "industry": "Health Care Facilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DOC",
+   "name": "Healthpeak Properties",
+   "sector": "Real Estate",
+   "industry": "Health Care REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HSIC",
+   "name": "Henry Schein",
+   "sector": "Health Care",
+   "industry": "Health Care Distributors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HSY",
+   "name": "Hershey Company (The)",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HPE",
+   "name": "Hewlett Packard Enterprise",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HLT",
+   "name": "Hilton Worldwide",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HD",
+   "name": "Home Depot (The)",
+   "sector": "Consumer Discretionary",
+   "industry": "Home Improvement Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HONA",
+   "name": "Honeywell Aerospace",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "HON",
+   "name": "Honeywell Technologies",
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "HRL",
+   "name": "Hormel Foods",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HST",
+   "name": "Host Hotels & Resorts",
+   "sector": "Real Estate",
+   "industry": "Hotel & Resort REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HWM",
+   "name": "Howmet Aerospace",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HPQ",
+   "name": "HP Inc.",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HUBB",
+   "name": "Hubbell Incorporated",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HUM",
+   "name": "Humana",
+   "sector": "Health Care",
+   "industry": "Managed Health Care",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HBAN",
+   "name": "Huntington Bancshares",
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HII",
+   "name": "Huntington Ingalls Industries",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "IBM",
+   "name": "IBM",
+   "sector": "Information Technology",
+   "industry": "IT Consulting & Other Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "IEX",
+   "name": "IDEX Corporation",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "IDXX",
+   "name": "Idexx Laboratories",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "ITW",
+   "name": "Illinois Tool Works",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ILMN",
+   "name": "Illumina, Inc.",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "INCY",
+   "name": "Incyte",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "IR",
+   "name": "Ingersoll Rand",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PODD",
+   "name": "Insulet Corporation",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "INTC",
+   "name": "Intel",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "IBKR",
+   "name": "Interactive Brokers",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ICE",
+   "name": "Intercontinental Exchange",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "IFF",
+   "name": "International Flavors & Fragrances",
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "IP",
+   "name": "International Paper",
+   "sector": "Materials",
+   "industry": "Paper & Plastic Packaging Products & Materials",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "INTU",
+   "name": "Intuit",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "ISRG",
+   "name": "Intuitive Surgical",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "IVZ",
+   "name": "Invesco",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "INVH",
+   "name": "Invitation Homes",
+   "sector": "Real Estate",
+   "industry": "Single-Family Residential REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "IQV",
+   "name": "IQVIA",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "IRM",
+   "name": "Iron Mountain",
+   "sector": "Real Estate",
+   "industry": "Other Specialized REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "JBHT",
+   "name": "J.B. Hunt",
+   "sector": "Industrials",
+   "industry": "Cargo Ground Transportation",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "JBL",
+   "name": "Jabil",
+   "sector": "Information Technology",
+   "industry": "Electronic Manufacturing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "JKHY",
+   "name": "Jack Henry & Associates",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "J",
+   "name": "Jacobs Solutions",
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "JNJ",
+   "name": "Johnson & Johnson",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "JCI",
+   "name": "Johnson Controls",
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "JPM",
+   "name": "JPMorgan Chase",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "KDP",
+   "name": "Keurig Dr Pepper",
+   "sector": "Consumer Staples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "KEY",
+   "name": "KeyCorp",
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "KEYS",
+   "name": "Keysight Technologies",
+   "sector": "Information Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "KMB",
+   "name": "Kimberly-Clark",
+   "sector": "Consumer Staples",
+   "industry": "Household Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "KIM",
+   "name": "Kimco Realty",
+   "sector": "Real Estate",
+   "industry": "Retail REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "KMI",
+   "name": "Kinder Morgan",
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "KKR",
+   "name": "KKR & Co.",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "KLAC",
+   "name": "KLA Corporation",
+   "sector": "Information Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "KHC",
+   "name": "Kraft Heinz",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "KR",
+   "name": "Kroger",
+   "sector": "Consumer Staples",
+   "industry": "Food Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LHX",
+   "name": "L3Harris",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LH",
+   "name": "Labcorp",
+   "sector": "Health Care",
+   "industry": "Health Care Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LRCX",
+   "name": "Lam Research",
+   "sector": "Information Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "LVS",
+   "name": "Las Vegas Sands",
+   "sector": "Consumer Discretionary",
+   "industry": "Casinos & Gaming",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LDOS",
+   "name": "Leidos",
+   "sector": "Industrials",
+   "industry": "Diversified Support Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LEN",
+   "name": "Lennar",
+   "sector": "Consumer Discretionary",
+   "industry": "Homebuilding",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LII",
+   "name": "Lennox International",
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LLY",
+   "name": "Lilly (Eli)",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LIN",
+   "name": "Linde plc",
+   "sector": "Materials",
+   "industry": "Industrial Gases",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "LYV",
+   "name": "Live Nation Entertainment",
+   "sector": "Communication Services",
+   "industry": "Movies & Entertainment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LMT",
+   "name": "Lockheed Martin",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "L",
+   "name": "Loews Corporation",
+   "sector": "Financials",
+   "industry": "Multi-line Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LOW",
+   "name": "Lowe's",
+   "sector": "Consumer Discretionary",
+   "industry": "Home Improvement Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LULU",
+   "name": "Lululemon Athletica",
+   "sector": "Consumer Discretionary",
+   "industry": "Apparel, Accessories & Luxury Goods",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LITE",
+   "name": "Lumentum",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "LYB",
+   "name": "LyondellBasell",
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MTB",
+   "name": "M&T Bank",
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MPC",
+   "name": "Marathon Petroleum",
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MAR",
+   "name": "Marriott International",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MRSH",
+   "name": "Marsh McLennan",
+   "sector": "Financials",
+   "industry": "Insurance Brokers",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MLM",
+   "name": "Martin Marietta Materials",
+   "sector": "Materials",
+   "industry": "Construction Materials",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MRVL",
+   "name": "Marvell Technology",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MAS",
+   "name": "Masco",
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MA",
+   "name": "Mastercard",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MKC",
+   "name": "McCormick & Company",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MCD",
+   "name": "McDonald's",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MCK",
+   "name": "McKesson",
+   "sector": "Health Care",
+   "industry": "Health Care Distributors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MDT",
+   "name": "Medtronic",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MRK",
+   "name": "Merck & Co.",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "META",
+   "name": "Meta Platforms",
+   "sector": "Communication Services",
+   "industry": "Interactive Media & Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MET",
+   "name": "MetLife",
+   "sector": "Financials",
+   "industry": "Life & Health Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MTD",
+   "name": "Mettler Toledo",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MGM",
+   "name": "MGM Resorts",
+   "sector": "Consumer Discretionary",
+   "industry": "Casinos & Gaming",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MCHP",
+   "name": "Microchip Technology",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MU",
+   "name": "Micron Technology",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MAA",
+   "name": "Mid-America Apartment Communities",
+   "sector": "Real Estate",
+   "industry": "Multi-Family Residential REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MRNA",
+   "name": "Moderna",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MDLZ",
+   "name": "Mondelez International",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MPWR",
+   "name": "Monolithic Power Systems",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MNST",
+   "name": "Monster Beverage",
+   "sector": "Consumer Staples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MCO",
+   "name": "Moody's Corporation",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MS",
+   "name": "Morgan Stanley",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MOS",
+   "name": "Mosaic Company (The)",
+   "sector": "Materials",
+   "industry": "Fertilizers & Agricultural Chemicals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MSI",
+   "name": "Motorola Solutions",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "MSCI",
+   "name": "MSCI",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NDAQ",
+   "name": "Nasdaq, Inc.",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NTAP",
+   "name": "NetApp",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NFLX",
+   "name": "Netflix",
+   "sector": "Communication Services",
+   "industry": "Movies & Entertainment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "NEM",
+   "name": "Newmont",
+   "sector": "Materials",
+   "industry": "Gold",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NWSA",
+   "name": "News Corp (Class A)",
+   "sector": "Communication Services",
+   "industry": "Publishing",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NWS",
+   "name": "News Corp (Class B)",
+   "sector": "Communication Services",
+   "industry": "Publishing",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NEE",
+   "name": "NextEra Energy",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NKE",
+   "name": "Nike, Inc.",
+   "sector": "Consumer Discretionary",
+   "industry": "Apparel, Accessories & Luxury Goods",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NI",
+   "name": "NiSource",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NDSN",
+   "name": "Nordson Corporation",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NSC",
+   "name": "Norfolk Southern",
+   "sector": "Industrials",
+   "industry": "Rail Transportation",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NTRS",
+   "name": "Northern Trust",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NOC",
+   "name": "Northrop Grumman",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NCLH",
+   "name": "Norwegian Cruise Line Holdings",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NRG",
+   "name": "NRG Energy",
+   "sector": "Utilities",
+   "industry": "Independent Power Producers & Energy Traders",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NUE",
+   "name": "Nucor",
+   "sector": "Materials",
+   "industry": "Steel",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NVDA",
+   "name": "Nvidia",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "NVR",
+   "name": "NVR, Inc.",
+   "sector": "Consumer Discretionary",
+   "industry": "Homebuilding",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NXPI",
+   "name": "NXP Semiconductors",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "ORLY",
+   "name": "O'Reilly Automotive",
+   "sector": "Consumer Discretionary",
+   "industry": "Automotive Retail",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "OXY",
+   "name": "Occidental Petroleum",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "OKTA",
+   "name": "Okta, Inc.",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ODFL",
+   "name": "Old Dominion",
+   "sector": "Industrials",
+   "industry": "Cargo Ground Transportation",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "OMC",
+   "name": "Omnicom Group",
+   "sector": "Communication Services",
+   "industry": "Advertising",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ON",
+   "name": "ON Semiconductor",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "OKE",
+   "name": "Oneok",
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ORCL",
+   "name": "Oracle Corporation",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "OTIS",
+   "name": "Otis Worldwide",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PCAR",
+   "name": "Paccar",
+   "sector": "Industrials",
+   "industry": "Construction Machinery & Heavy Transportation Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "PKG",
+   "name": "Packaging Corporation of America",
+   "sector": "Materials",
+   "industry": "Paper & Plastic Packaging Products & Materials",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PLTR",
+   "name": "Palantir Technologies",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "PANW",
+   "name": "Palo Alto Networks",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "PH",
+   "name": "Parker Hannifin",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PAYX",
+   "name": "Paychex",
+   "sector": "Industrials",
+   "industry": "Human Resource & Employment Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "PYPL",
+   "name": "PayPal",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "PNR",
+   "name": "Pentair",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PEP",
+   "name": "PepsiCo",
+   "sector": "Consumer Staples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "PFE",
+   "name": "Pfizer",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PCG",
+   "name": "PG&E Corporation",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PM",
+   "name": "Philip Morris International",
+   "sector": "Consumer Staples",
+   "industry": "Tobacco",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PSX",
+   "name": "Phillips 66",
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PNW",
+   "name": "Pinnacle West Capital",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PNC",
+   "name": "PNC Financial Services",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PPG",
+   "name": "PPG Industries",
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PPL",
+   "name": "PPL Corporation",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PFG",
+   "name": "Principal Financial Group",
+   "sector": "Financials",
+   "industry": "Life & Health Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PG",
+   "name": "Procter & Gamble",
+   "sector": "Consumer Staples",
+   "industry": "Personal Care Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PGR",
+   "name": "Progressive Corporation",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PLD",
+   "name": "Prologis",
+   "sector": "Real Estate",
+   "industry": "Industrial REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PRU",
+   "name": "Prudential Financial",
+   "sector": "Financials",
+   "industry": "Life & Health Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PTC",
+   "name": "PTC Inc.",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PEG",
+   "name": "Public Service Enterprise Group",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PSA",
+   "name": "Public Storage",
+   "sector": "Real Estate",
+   "industry": "Self-Storage REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "PHM",
+   "name": "PulteGroup",
+   "sector": "Consumer Discretionary",
+   "industry": "Homebuilding",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "Q",
+   "name": "Qnity Electronics",
+   "sector": "Information Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "QCOM",
+   "name": "Qualcomm",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "PWR",
+   "name": "Quanta Services",
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "DGX",
+   "name": "Quest Diagnostics",
+   "sector": "Health Care",
+   "industry": "Health Care Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "RL",
+   "name": "Ralph Lauren Corporation",
+   "sector": "Consumer Discretionary",
+   "industry": "Apparel, Accessories & Luxury Goods",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "RJF",
+   "name": "Raymond James Financial",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "RDDT",
+   "name": "Reddit",
+   "sector": "Communication Services",
+   "industry": "Interactive Media & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "O",
+   "name": "Realty Income",
+   "sector": "Real Estate",
+   "industry": "Retail REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "REG",
+   "name": "Regency Centers",
+   "sector": "Real Estate",
+   "industry": "Retail REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "REGN",
+   "name": "Regeneron Pharmaceuticals",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "RF",
+   "name": "Regions Financial Corporation",
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "RSG",
+   "name": "Republic Services",
+   "sector": "Industrials",
+   "industry": "Environmental & Facilities Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "RMD",
+   "name": "ResMed",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "RVTY",
+   "name": "Revvity",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "HOOD",
+   "name": "Robinhood Markets",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ROK",
+   "name": "Rockwell Automation",
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ROL",
+   "name": "Rollins, Inc.",
+   "sector": "Industrials",
+   "industry": "Environmental & Facilities Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ROP",
+   "name": "Roper Technologies",
+   "sector": "Information Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "ROST",
+   "name": "Ross Stores",
+   "sector": "Consumer Discretionary",
+   "industry": "Apparel Retail",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "RCL",
+   "name": "Royal Caribbean Group",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "RTX",
+   "name": "RTX Corporation",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SPGI",
+   "name": "S&P Global",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "CRM",
+   "name": "Salesforce",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SNDK",
+   "name": "Sandisk",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "SBAC",
+   "name": "SBA Communications",
+   "sector": "Real Estate",
+   "industry": "Telecom Tower REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SLB",
+   "name": "Schlumberger",
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "STX",
+   "name": "Seagate Technology",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "SRE",
+   "name": "Sempra",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "NOW",
+   "name": "ServiceNow",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SHW",
+   "name": "Sherwin-Williams",
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SPG",
+   "name": "Simon Property Group",
+   "sector": "Real Estate",
+   "industry": "Retail REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SKYD",
+   "name": "Skydance",
+   "sector": "Communication Services",
+   "industry": "Movies & Entertainment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SWKS",
+   "name": "Skyworks Solutions",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SJM",
+   "name": "J.M. Smucker Company (The)",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SW",
+   "name": "Smurfit Westrock",
+   "sector": "Materials",
+   "industry": "Paper & Plastic Packaging Products & Materials",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SNA",
+   "name": "Snap-on",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SOLV",
+   "name": "Solventum",
+   "sector": "Health Care",
+   "industry": "Health Care Technology",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SO",
+   "name": "Southern Company",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "LUV",
+   "name": "Southwest Airlines",
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SWK",
+   "name": "Stanley Black & Decker",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SBUX",
+   "name": "Starbucks",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "STT",
+   "name": "State Street Corporation",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "STLD",
+   "name": "Steel Dynamics",
+   "sector": "Materials",
+   "industry": "Steel",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "STE",
+   "name": "Steris",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SYK",
+   "name": "Stryker Corporation",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SMCI",
+   "name": "Supermicro",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SYF",
+   "name": "Synchrony Financial",
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "SNPS",
+   "name": "Synopsys",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "SYY",
+   "name": "Sysco",
+   "sector": "Consumer Staples",
+   "industry": "Food Distributors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TMUS",
+   "name": "T-Mobile US",
+   "sector": "Communication Services",
+   "industry": "Wireless Telecommunication Services",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "TROW",
+   "name": "T. Rowe Price",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TTWO",
+   "name": "Take-Two Interactive",
+   "sector": "Communication Services",
+   "industry": "Interactive Home Entertainment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "TPR",
+   "name": "Tapestry, Inc.",
+   "sector": "Consumer Discretionary",
+   "industry": "Apparel, Accessories & Luxury Goods",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TRGP",
+   "name": "Targa Resources",
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TGT",
+   "name": "Target Corporation",
+   "sector": "Consumer Staples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TEL",
+   "name": "TE Connectivity",
+   "sector": "Information Technology",
+   "industry": "Electronic Manufacturing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TDY",
+   "name": "Teledyne Technologies",
+   "sector": "Information Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TER",
+   "name": "Teradyne",
+   "sector": "Information Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "TSLA",
+   "name": "Tesla, Inc.",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobile Manufacturers",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "TXN",
+   "name": "Texas Instruments",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "TPL",
+   "name": "Texas Pacific Land Corporation",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TXT",
+   "name": "Textron",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TJX",
+   "name": "TJX Companies",
+   "sector": "Consumer Discretionary",
+   "industry": "Apparel Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TKO",
+   "name": "TKO Group Holdings",
+   "sector": "Communication Services",
+   "industry": "Movies & Entertainment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TSCO",
+   "name": "Tractor Supply",
+   "sector": "Consumer Discretionary",
+   "industry": "Other Specialty Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TT",
+   "name": "Trane Technologies",
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TDG",
+   "name": "TransDigm Group",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TRV",
+   "name": "Travelers Companies (The)",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TRMB",
+   "name": "Trimble Inc.",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TFC",
+   "name": "Truist Financial",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TWLO",
+   "name": "Twilio",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TYL",
+   "name": "Tyler Technologies",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "TSN",
+   "name": "Tyson Foods",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "USB",
+   "name": "U.S. Bancorp",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "UBER",
+   "name": "Uber",
+   "sector": "Industrials",
+   "industry": "Passenger Ground Transportation",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "UDR",
+   "name": "UDR, Inc.",
+   "sector": "Real Estate",
+   "industry": "Multi-Family Residential REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ULTA",
+   "name": "Ulta Beauty",
+   "sector": "Consumer Discretionary",
+   "industry": "Other Specialty Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "UNP",
+   "name": "Union Pacific Corporation",
+   "sector": "Industrials",
+   "industry": "Rail Transportation",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "UAL",
+   "name": "United Airlines Holdings",
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "UPS",
+   "name": "United Parcel Service",
+   "sector": "Industrials",
+   "industry": "Air Freight & Logistics",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "URI",
+   "name": "United Rentals",
+   "sector": "Industrials",
+   "industry": "Trading Companies & Distributors",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "UNH",
+   "name": "UnitedHealth Group",
+   "sector": "Health Care",
+   "industry": "Managed Health Care",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "UHS",
+   "name": "Universal Health Services",
+   "sector": "Health Care",
+   "industry": "Health Care Facilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VLO",
+   "name": "Valero Energy",
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VEEV",
+   "name": "Veeva Systems",
+   "sector": "Health Care",
+   "industry": "Health Care Technology",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VTR",
+   "name": "Ventas",
+   "sector": "Real Estate",
+   "industry": "Health Care REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VLTO",
+   "name": "Veralto",
+   "sector": "Industrials",
+   "industry": "Environmental & Facilities Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VRSN",
+   "name": "Verisign",
+   "sector": "Information Technology",
+   "industry": "Internet Services & Infrastructure",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VRSK",
+   "name": "Verisk Analytics",
+   "sector": "Industrials",
+   "industry": "Research & Consulting Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VZ",
+   "name": "Verizon",
+   "sector": "Communication Services",
+   "industry": "Integrated Telecommunication Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VRTX",
+   "name": "Vertex Pharmaceuticals",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "VRT",
+   "name": "Vertiv",
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VTRS",
+   "name": "Viatris",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VICI",
+   "name": "Vici Properties",
+   "sector": "Real Estate",
+   "industry": "Hotel & Resort REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "V",
+   "name": "Visa Inc.",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VST",
+   "name": "Vistra Corp.",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VMRK",
+   "name": "Vivmark Residential",
+   "sector": "Real Estate",
+   "industry": "Multi-Family Residential REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VMC",
+   "name": "Vulcan Materials Company",
+   "sector": "Materials",
+   "industry": "Construction Materials",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "VYLR",
+   "name": "Vylor",
+   "sector": "Consumer Staples",
+   "industry": "Agricultural Products & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WRB",
+   "name": "W. R. Berkley Corporation",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "GWW",
+   "name": "W. W. Grainger",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WAB",
+   "name": "Wabtec",
+   "sector": "Industrials",
+   "industry": "Construction Machinery & Heavy Transportation Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WMT",
+   "name": "Walmart",
+   "sector": "Consumer Staples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "DIS",
+   "name": "Walt Disney Company (The)",
+   "sector": "Communication Services",
+   "industry": "Movies & Entertainment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WM",
+   "name": "Waste Management",
+   "sector": "Industrials",
+   "industry": "Environmental & Facilities Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WAT",
+   "name": "Waters Corporation",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WEC",
+   "name": "WEC Energy Group",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WFC",
+   "name": "Wells Fargo",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WELL",
+   "name": "Welltower",
+   "sector": "Real Estate",
+   "industry": "Health Care REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WST",
+   "name": "West Pharmaceutical Services",
+   "sector": "Health Care",
+   "industry": "Health Care Supplies",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WDC",
+   "name": "Western Digital",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "WY",
+   "name": "Weyerhaeuser",
+   "sector": "Real Estate",
+   "industry": "Timber REITs",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WSM",
+   "name": "Williams-Sonoma, Inc.",
+   "sector": "Consumer Discretionary",
+   "industry": "Homefurnishing Retail",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WMB",
+   "name": "Williams Companies",
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WTW",
+   "name": "Willis Towers Watson",
+   "sector": "Financials",
+   "industry": "Insurance Brokers",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "WDAY",
+   "name": "Workday, Inc.",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "WYNN",
+   "name": "Wynn Resorts",
+   "sector": "Consumer Discretionary",
+   "industry": "Casinos & Gaming",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "XEL",
+   "name": "Xcel Energy",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "market": "US",
+   "index": [
+    "SP500",
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "XYL",
+   "name": "Xylem Inc.",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "YUM",
+   "name": "Yum! Brands",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ZBRA",
+   "name": "Zebra Technologies",
+   "sector": "Information Technology",
+   "industry": "Electronic Equipment & Instruments",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ZBH",
+   "name": "Zimmer Biomet",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ZTS",
+   "name": "Zoetis",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "market": "US",
+   "index": [
+    "SP500"
+   ]
+  },
+  {
+   "symbol": "ALNY",
+   "name": "Alnylam Pharmaceuticals",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "ARM",
+   "name": "Arm Holdings",
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "ASML",
+   "name": "ASML Holding",
+   "sector": "Technology",
+   "industry": "Industrial Machinery",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "ALAB",
+   "name": "Astera Labs",
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "CCEP",
+   "name": "Coca-Cola Europacific Partners",
+   "sector": "Consumer Staples",
+   "industry": "Soft Drinks",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "CRWV",
+   "name": "CoreWeave",
+   "sector": "Technology",
+   "industry": "Computer Services",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "FER",
+   "name": "Ferrovial",
+   "sector": "Industrials",
+   "industry": "Military, Government, Technical",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MELI",
+   "name": "Mercado Libre",
+   "sector": "Consumer Discretionary",
+   "industry": "Catalog/Specialty Distribution",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "MSTR",
+   "name": "MicroStrategy",
+   "sector": "Technology",
+   "industry": "Software",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "NBIS",
+   "name": "Nebius Group",
+   "sector": "Technology",
+   "industry": "Computer Services",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "PDD",
+   "name": "PDD Holdings",
+   "sector": "Technology",
+   "industry": "EDP Services",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "RKLB",
+   "name": "Rocket Lab",
+   "sector": "Industrials",
+   "industry": "Aerospace",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "SHOP",
+   "name": "Shopify",
+   "sector": "Technology",
+   "industry": "Software",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "SPCX",
+   "name": "SpaceX",
+   "sector": "Telecommunications",
+   "industry": "Telecommunications Services",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  },
+  {
+   "symbol": "TRI",
+   "name": "Thomson Reuters",
+   "sector": "Technology",
+   "industry": "Software",
+   "market": "US",
+   "index": [
+    "NDX100"
+   ]
+  }
+ ],
+ "kr": [
+  {
+   "code": "090430",
+   "symbol": "090430.KS",
+   "name": "Amorepacific",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "아모레퍼시픽"
+  },
+  {
+   "code": "002790",
+   "symbol": "002790.KS",
+   "name": "Amorepacific Holdings",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "아모레퍼시픽홀딩스"
+  },
+  {
+   "code": "278470",
+   "symbol": "278470.KS",
+   "name": "APR",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "에이피알"
+  },
+  {
+   "code": "002030",
+   "symbol": "002030.KS",
+   "name": "Asia Holdings",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "아세아"
+  },
+  {
+   "code": "282330",
+   "symbol": "282330.KS",
+   "name": "BGF Retail",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "BGF리테일"
+  },
+  {
+   "code": "138930",
+   "symbol": "138930.KS",
+   "name": "BNK Financial",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "BNK금융지주"
+  },
+  {
+   "code": "068270",
+   "symbol": "068270.KS",
+   "name": "Celltrion",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "셀트리온"
+  },
+  {
+   "code": "030000",
+   "symbol": "030000.KS",
+   "name": "Cheil Worldwide",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "제일기획"
+  },
+  {
+   "code": "185750",
+   "symbol": "185750.KS",
+   "name": "Chong Kun Dang",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "종근당"
+  },
+  {
+   "code": "001040",
+   "symbol": "001040.KS",
+   "name": "CJ",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "CJ"
+  },
+  {
+   "code": "097950",
+   "symbol": "097950.KS",
+   "name": "CJ CheilJedang",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "CJ제일제당"
+  },
+  {
+   "code": "000120",
+   "symbol": "000120.KS",
+   "name": "CJ Logistics",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "CJ대한통운"
+  },
+  {
+   "code": "192820",
+   "symbol": "192820.KS",
+   "name": "Cosmax",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "코스맥스"
+  },
+  {
+   "code": "005420",
+   "symbol": "005420.KS",
+   "name": "Cosmo Chemical",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "코스모화학"
+  },
+  {
+   "code": "021240",
+   "symbol": "021240.KS",
+   "name": "Coway",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "코웨이"
+  },
+  {
+   "code": "112610",
+   "symbol": "112610.KS",
+   "name": "CS Wind",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "씨에스윈드"
+  },
+  {
+   "code": "483650",
+   "symbol": "483650.KS",
+   "name": "d'Alba Global",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "달바글로벌"
+  },
+  {
+   "code": "001680",
+   "symbol": "001680.KS",
+   "name": "Daesang",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "대상"
+  },
+  {
+   "code": "047040",
+   "symbol": "047040.KS",
+   "name": "Daewoo E&C",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "대우건설"
+  },
+  {
+   "code": "003090",
+   "symbol": "003090.KS",
+   "name": "Daewoong",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "대웅"
+  },
+  {
+   "code": "069620",
+   "symbol": "069620.KS",
+   "name": "Daewoong Pharmaceutical",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "대웅제약"
+  },
+  {
+   "code": "000990",
+   "symbol": "000990.KS",
+   "name": "DB HiTek",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "DB하이텍"
+  },
+  {
+   "code": "005830",
+   "symbol": "005830.KS",
+   "name": "DB Insurance",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "DB손해보험"
+  },
+  {
+   "code": "000210",
+   "symbol": "000210.KS",
+   "name": "DL",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "DL"
+  },
+  {
+   "code": "375500",
+   "symbol": "375500.KS",
+   "name": "DL E&C",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "DL이앤씨"
+  },
+  {
+   "code": "007340",
+   "symbol": "007340.KS",
+   "name": "DN Automotive",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "DN오토모티브"
+  },
+  {
+   "code": "026960",
+   "symbol": "026960.KS",
+   "name": "Dongsuh",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "동서"
+  },
+  {
+   "code": "006040",
+   "symbol": "006040.KS",
+   "name": "Dongwon Industries",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "동원산업"
+  },
+  {
+   "code": "014820",
+   "symbol": "014820.KS",
+   "name": "Dongwon Systems",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "동원시스템즈"
+  },
+  {
+   "code": "000150",
+   "symbol": "000150.KS",
+   "name": "Doosan",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "두산"
+  },
+  {
+   "code": "241560",
+   "symbol": "241560.KS",
+   "name": "Doosan Bobcat",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "두산밥캣"
+  },
+  {
+   "code": "034020",
+   "symbol": "034020.KS",
+   "name": "Doosan Enerbility",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "두산에너빌리티"
+  },
+  {
+   "code": "454910",
+   "symbol": "454910.KS",
+   "name": "Doosan Robotics",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "두산로보틱스"
+  },
+  {
+   "code": "192080",
+   "symbol": "192080.KS",
+   "name": "DoubleU Games",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "더블유게임즈"
+  },
+  {
+   "code": "450080",
+   "symbol": "450080.KS",
+   "name": "Ecopro Materials",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "에코프로머티"
+  },
+  {
+   "code": "139480",
+   "symbol": "139480.KS",
+   "name": "Emart",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "이마트"
+  },
+  {
+   "code": "383220",
+   "symbol": "383220.KS",
+   "name": "F&F",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "F&F"
+  },
+  {
+   "code": "093370",
+   "symbol": "093370.KS",
+   "name": "Foosung",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "후성"
+  },
+  {
+   "code": "006280",
+   "symbol": "006280.KS",
+   "name": "Green Cross",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "녹십자"
+  },
+  {
+   "code": "078930",
+   "symbol": "078930.KS",
+   "name": "GS",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "GS"
+  },
+  {
+   "code": "007070",
+   "symbol": "007070.KS",
+   "name": "GS Retail",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "GS리테일"
+  },
+  {
+   "code": "086790",
+   "symbol": "086790.KS",
+   "name": "Hana Financial",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "하나금융지주"
+  },
+  {
+   "code": "009420",
+   "symbol": "009420.KS",
+   "name": "Hanall Biopharma",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "한올바이오파마"
+  },
+  {
+   "code": "300720",
+   "symbol": "300720.KS",
+   "name": "Hanil Cement",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "한일시멘트"
+  },
+  {
+   "code": "180640",
+   "symbol": "180640.KS",
+   "name": "Hanjin KAL",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "한진칼"
+  },
+  {
+   "code": "161390",
+   "symbol": "161390.KS",
+   "name": "Hankook",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "한국타이어앤테크놀로지"
+  },
+  {
+   "code": "000240",
+   "symbol": "000240.KS",
+   "name": "Hankook & Company",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "한국앤컴퍼니"
+  },
+  {
+   "code": "128940",
+   "symbol": "128940.KS",
+   "name": "Hanmi Pharm",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "한미약품"
+  },
+  {
+   "code": "008930",
+   "symbol": "008930.KS",
+   "name": "Hanmi Science",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "한미사이언스"
+  },
+  {
+   "code": "042700",
+   "symbol": "042700.KS",
+   "name": "Hanmi Semiconductor",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "한미반도체"
+  },
+  {
+   "code": "018880",
+   "symbol": "018880.KS",
+   "name": "Hanon Systems",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "한온시스템"
+  },
+  {
+   "code": "014680",
+   "symbol": "014680.KS",
+   "name": "Hansol Chemical",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "한솔케미칼"
+  },
+  {
+   "code": "009240",
+   "symbol": "009240.KS",
+   "name": "Hanssem",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "한샘"
+  },
+  {
+   "code": "000880",
+   "symbol": "000880.KS",
+   "name": "Hanwha",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "한화"
+  },
+  {
+   "code": "012450",
+   "symbol": "012450.KS",
+   "name": "Hanwha Aerospace",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "한화에어로스페이스"
+  },
+  {
+   "code": "082740",
+   "symbol": "082740.KS",
+   "name": "Hanwha Engine",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "한화엔진"
+  },
+  {
+   "code": "088350",
+   "symbol": "088350.KS",
+   "name": "Hanwha Life",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "한화생명"
+  },
+  {
+   "code": "042660",
+   "symbol": "042660.KS",
+   "name": "Hanwha Ocean",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "한화오션"
+  },
+  {
+   "code": "009830",
+   "symbol": "009830.KS",
+   "name": "Hanwha Solutions",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "한화솔루션"
+  },
+  {
+   "code": "272210",
+   "symbol": "272210.KS",
+   "name": "Hanwha Systems",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "한화시스템"
+  },
+  {
+   "code": "267270",
+   "symbol": "267270.KS",
+   "name": "HD Construction Equipment",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "HD건설기계"
+  },
+  {
+   "code": "267250",
+   "symbol": "267250.KS",
+   "name": "HD Hyundai",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "HD현대"
+  },
+  {
+   "code": "267260",
+   "symbol": "267260.KS",
+   "name": "HD Hyundai Electric",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "HD현대일렉트릭"
+  },
+  {
+   "code": "329180",
+   "symbol": "329180.KS",
+   "name": "HD Hyundai Heavy Industries",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "HD현대중공업"
+  },
+  {
+   "code": "071970",
+   "symbol": "071970.KS",
+   "name": "HD Hyundai Marine Engine",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "HD현대마린엔진"
+  },
+  {
+   "code": "443060",
+   "symbol": "443060.KS",
+   "name": "HD Hyundai Marine Solution",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "HD현대마린솔루션"
+  },
+  {
+   "code": "009540",
+   "symbol": "009540.KS",
+   "name": "HD KSOE",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "HD한국조선해양"
+  },
+  {
+   "code": "017960",
+   "symbol": "017960.KS",
+   "name": "Hankuk Carbon",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "한국카본"
+  },
+  {
+   "code": "000080",
+   "symbol": "000080.KS",
+   "name": "HiteJinro",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "하이트진로"
+  },
+  {
+   "code": "204320",
+   "symbol": "204320.KS",
+   "name": "HL Mando",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "HL만도"
+  },
+  {
+   "code": "011200",
+   "symbol": "011200.KS",
+   "name": "HMM",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "HMM"
+  },
+  {
+   "code": "008770",
+   "symbol": "008770.KS",
+   "name": "Hotel Shilla",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "호텔신라"
+  },
+  {
+   "code": "298050",
+   "symbol": "298050.KS",
+   "name": "HS Hyosung Advanced Materials",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "HS효성첨단소재"
+  },
+  {
+   "code": "352820",
+   "symbol": "352820.KS",
+   "name": "Hybe",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "하이브"
+  },
+  {
+   "code": "298040",
+   "symbol": "298040.KS",
+   "name": "Hyosung Heavy Industries",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "효성중공업"
+  },
+  {
+   "code": "298020",
+   "symbol": "298020.KS",
+   "name": "Hyosung TNC",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "효성티앤씨"
+  },
+  {
+   "code": "307950",
+   "symbol": "307950.KS",
+   "name": "Hyundai AutoEver",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "현대오토에버"
+  },
+  {
+   "code": "069960",
+   "symbol": "069960.KS",
+   "name": "Hyundai Department Store",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "현대백화점"
+  },
+  {
+   "code": "000720",
+   "symbol": "000720.KS",
+   "name": "Hyundai E&C",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "현대건설"
+  },
+  {
+   "code": "017800",
+   "symbol": "017800.KS",
+   "name": "Hyundai Elevator",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "현대엘리베이터"
+  },
+  {
+   "code": "086280",
+   "symbol": "086280.KS",
+   "name": "Hyundai Glovis",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "현대글로비스"
+  },
+  {
+   "code": "001450",
+   "symbol": "001450.KS",
+   "name": "Hyundai Marine & Fire",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "현대해상"
+  },
+  {
+   "code": "012330",
+   "symbol": "012330.KS",
+   "name": "Hyundai Mobis",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "현대모비스"
+  },
+  {
+   "code": "005380",
+   "symbol": "005380.KS",
+   "name": "Hyundai Motor",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "현대차"
+  },
+  {
+   "code": "064350",
+   "symbol": "064350.KS",
+   "name": "Hyundai Rotem",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "현대로템"
+  },
+  {
+   "code": "004020",
+   "symbol": "004020.KS",
+   "name": "Hyundai Steel",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "현대제철"
+  },
+  {
+   "code": "011210",
+   "symbol": "011210.KS",
+   "name": "Hyundai WIA",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "현대위아"
+  },
+  {
+   "code": "139130",
+   "symbol": "139130.KS",
+   "name": "IM Financial",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "iM금융지주"
+  },
+  {
+   "code": "024110",
+   "symbol": "024110.KS",
+   "name": "Industrial Bank of Korea",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "기업은행"
+  },
+  {
+   "code": "007660",
+   "symbol": "007660.KS",
+   "name": "Isu Petasys",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "이수페타시스"
+  },
+  {
+   "code": "457190",
+   "symbol": "457190.KS",
+   "name": "Isu Specialty Chemical",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "이수스페셜티케미컬"
+  },
+  {
+   "code": "175330",
+   "symbol": "175330.KS",
+   "name": "JB Financial",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "JB금융지주"
+  },
+  {
+   "code": "035720",
+   "symbol": "035720.KS",
+   "name": "Kakao",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "카카오"
+  },
+  {
+   "code": "323410",
+   "symbol": "323410.KS",
+   "name": "KakaoBank",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "카카오뱅크"
+  },
+  {
+   "code": "377300",
+   "symbol": "377300.KS",
+   "name": "KakaoPay",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "카카오페이"
+  },
+  {
+   "code": "035250",
+   "symbol": "035250.KS",
+   "name": "Kangwon Land",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "강원랜드"
+  },
+  {
+   "code": "105560",
+   "symbol": "105560.KS",
+   "name": "KB Financial",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "KB금융"
+  },
+  {
+   "code": "002380",
+   "symbol": "002380.KS",
+   "name": "KCC",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "KCC"
+  },
+  {
+   "code": "015760",
+   "symbol": "015760.KS",
+   "name": "KEPCO",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "한국전력"
+  },
+  {
+   "code": "052690",
+   "symbol": "052690.KS",
+   "name": "KEPCO E&C",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "한전기술"
+  },
+  {
+   "code": "051600",
+   "symbol": "051600.KS",
+   "name": "KEPCO KPS",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "한전KPS"
+  },
+  {
+   "code": "000270",
+   "symbol": "000270.KS",
+   "name": "Kia",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "기아"
+  },
+  {
+   "code": "039490",
+   "symbol": "039490.KS",
+   "name": "Kiwoom Securities",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "키움증권"
+  },
+  {
+   "code": "161890",
+   "symbol": "161890.KS",
+   "name": "Kolmar Korea",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "한국콜마"
+  },
+  {
+   "code": "120110",
+   "symbol": "120110.KS",
+   "name": "Kolon Industries",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "코오롱인더"
+  },
+  {
+   "code": "047810",
+   "symbol": "047810.KS",
+   "name": "Korea Aerospace",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "한국항공우주"
+  },
+  {
+   "code": "071320",
+   "symbol": "071320.KS",
+   "name": "Korea District Heating",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "지역난방공사"
+  },
+  {
+   "code": "036460",
+   "symbol": "036460.KS",
+   "name": "Korea Gas",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "한국가스공사"
+  },
+  {
+   "code": "071050",
+   "symbol": "071050.KS",
+   "name": "Korea Investment",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "한국금융지주"
+  },
+  {
+   "code": "006650",
+   "symbol": "006650.KS",
+   "name": "Korea Petrochemical",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "대한유화"
+  },
+  {
+   "code": "010130",
+   "symbol": "010130.KS",
+   "name": "Korea Zinc",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "고려아연"
+  },
+  {
+   "code": "003490",
+   "symbol": "003490.KS",
+   "name": "Korean Air",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "대한항공"
+  },
+  {
+   "code": "259960",
+   "symbol": "259960.KS",
+   "name": "Krafton",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "크래프톤"
+  },
+  {
+   "code": "030200",
+   "symbol": "030200.KS",
+   "name": "KT",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "KT"
+  },
+  {
+   "code": "033780",
+   "symbol": "033780.KS",
+   "name": "KT&G",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "KT&G"
+  },
+  {
+   "code": "011780",
+   "symbol": "011780.KS",
+   "name": "Kumho Petrochemical",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "금호석유화학"
+  },
+  {
+   "code": "073240",
+   "symbol": "073240.KS",
+   "name": "Kumho Tire",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "금호타이어"
+  },
+  {
+   "code": "066970",
+   "symbol": "066970.KS",
+   "name": "L&F",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "엘앤에프"
+  },
+  {
+   "code": "003550",
+   "symbol": "003550.KS",
+   "name": "LG",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "LG"
+  },
+  {
+   "code": "051910",
+   "symbol": "051910.KS",
+   "name": "LG Chem",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "LG화학"
+  },
+  {
+   "code": "064400",
+   "symbol": "064400.KS",
+   "name": "LG CNS",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "LG씨엔에스"
+  },
+  {
+   "code": "034220",
+   "symbol": "034220.KS",
+   "name": "LG Display",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "LG디스플레이"
+  },
+  {
+   "code": "066570",
+   "symbol": "066570.KS",
+   "name": "LG Electronics",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "LG전자"
+  },
+  {
+   "code": "373220",
+   "symbol": "373220.KS",
+   "name": "LG Energy Solution",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "LG에너지솔루션"
+  },
+  {
+   "code": "051900",
+   "symbol": "051900.KS",
+   "name": "LG H&H",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "LG생활건강"
+  },
+  {
+   "code": "011070",
+   "symbol": "011070.KS",
+   "name": "LG Innotek",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "LG이노텍"
+  },
+  {
+   "code": "032640",
+   "symbol": "032640.KS",
+   "name": "LG Uplus",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "LG유플러스"
+  },
+  {
+   "code": "079550",
+   "symbol": "079550.KS",
+   "name": "LIG Nex1",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "LIG디펜스앤에어로스페이스"
+  },
+  {
+   "code": "004990",
+   "symbol": "004990.KS",
+   "name": "Lotte",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "롯데지주"
+  },
+  {
+   "code": "011170",
+   "symbol": "011170.KS",
+   "name": "Lotte Chemical",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "롯데케미칼"
+  },
+  {
+   "code": "005300",
+   "symbol": "005300.KS",
+   "name": "Lotte Chilsung",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "롯데칠성"
+  },
+  {
+   "code": "004000",
+   "symbol": "004000.KS",
+   "name": "Lotte Fine Chemical",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "롯데정밀화학"
+  },
+  {
+   "code": "023530",
+   "symbol": "023530.KS",
+   "name": "Lotte Shopping",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "롯데쇼핑"
+  },
+  {
+   "code": "280360",
+   "symbol": "280360.KS",
+   "name": "Lotte Wellfood",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "롯데웰푸드"
+  },
+  {
+   "code": "006260",
+   "symbol": "006260.KS",
+   "name": "LS",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "LS"
+  },
+  {
+   "code": "010120",
+   "symbol": "010120.KS",
+   "name": "LS Electric",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "LS ELECTRIC"
+  },
+  {
+   "code": "138040",
+   "symbol": "138040.KS",
+   "name": "Meritz Financial",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "메리츠금융지주"
+  },
+  {
+   "code": "006800",
+   "symbol": "006800.KS",
+   "name": "Mirae Asset Securities",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "미래에셋증권"
+  },
+  {
+   "code": "081660",
+   "symbol": "081660.KS",
+   "name": "Misto",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "미스토홀딩스"
+  },
+  {
+   "code": "002840",
+   "symbol": "002840.KS",
+   "name": "Miwon Commercial",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "미원상사"
+  },
+  {
+   "code": "268280",
+   "symbol": "268280.KS",
+   "name": "Miwon Specialty Chemical",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "미원에스씨"
+  },
+  {
+   "code": "035420",
+   "symbol": "035420.KS",
+   "name": "Naver",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "NAVER"
+  },
+  {
+   "code": "036570",
+   "symbol": "036570.KS",
+   "name": "NC",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "NC"
+  },
+  {
+   "code": "251270",
+   "symbol": "251270.KS",
+   "name": "Netmarble",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "넷마블"
+  },
+  {
+   "code": "005940",
+   "symbol": "005940.KS",
+   "name": "NH Investment & Securities",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "NH투자증권"
+  },
+  {
+   "code": "004370",
+   "symbol": "004370.KS",
+   "name": "Nongshim",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "농심"
+  },
+  {
+   "code": "456040",
+   "symbol": "456040.KS",
+   "name": "OCI",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "OCI"
+  },
+  {
+   "code": "010060",
+   "symbol": "010060.KS",
+   "name": "OCI Holdings",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "OCI홀딩스"
+  },
+  {
+   "code": "271560",
+   "symbol": "271560.KS",
+   "name": "Orion",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "오리온"
+  },
+  {
+   "code": "001800",
+   "symbol": "001800.KS",
+   "name": "Orion Holdings",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "오리온홀딩스"
+  },
+  {
+   "code": "007310",
+   "symbol": "007310.KS",
+   "name": "Ottogi",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "오뚜기"
+  },
+  {
+   "code": "028670",
+   "symbol": "028670.KS",
+   "name": "Pan Ocean",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "팬오션"
+  },
+  {
+   "code": "034230",
+   "symbol": "034230.KS",
+   "name": "Paradise",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "파라다이스"
+  },
+  {
+   "code": "103140",
+   "symbol": "103140.KS",
+   "name": "Poongsan",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "풍산"
+  },
+  {
+   "code": "005490",
+   "symbol": "005490.KS",
+   "name": "POSCO",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "POSCO홀딩스"
+  },
+  {
+   "code": "022100",
+   "symbol": "022100.KS",
+   "name": "POSCO DX",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "포스코DX"
+  },
+  {
+   "code": "003670",
+   "symbol": "003670.KS",
+   "name": "POSCO Future M",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "포스코퓨처엠"
+  },
+  {
+   "code": "047050",
+   "symbol": "047050.KS",
+   "name": "POSCO International",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "포스코인터내셔널"
+  },
+  {
+   "code": "012750",
+   "symbol": "012750.KS",
+   "name": "S-1",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "에스원"
+  },
+  {
+   "code": "062040",
+   "symbol": "062040.KS",
+   "name": "Sanil Electric",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "산일전기"
+  },
+  {
+   "code": "207940",
+   "symbol": "207940.KS",
+   "name": "Samsung Biologics",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "삼성바이오로직스"
+  },
+  {
+   "code": "028260",
+   "symbol": "028260.KS",
+   "name": "Samsung C&T",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "삼성물산"
+  },
+  {
+   "code": "029780",
+   "symbol": "029780.KS",
+   "name": "Samsung Card",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "삼성카드"
+  },
+  {
+   "code": "028050",
+   "symbol": "028050.KS",
+   "name": "Samsung E&A",
+   "sector": "Constructions",
+   "market": "KR",
+   "name_ko": "삼성E&A"
+  },
+  {
+   "code": "009150",
+   "symbol": "009150.KS",
+   "name": "Samsung Electro-Mechanics",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "삼성전기"
+  },
+  {
+   "code": "005930",
+   "symbol": "005930.KS",
+   "name": "Samsung Electronics",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "삼성전자"
+  },
+  {
+   "code": "0126Z0",
+   "symbol": "0126Z0.KS",
+   "name": "Samsung Epis",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "삼성에피스홀딩스"
+  },
+  {
+   "code": "000810",
+   "symbol": "000810.KS",
+   "name": "Samsung Fire & Marine",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "삼성화재"
+  },
+  {
+   "code": "010140",
+   "symbol": "010140.KS",
+   "name": "Samsung Heavy Industries",
+   "sector": "Heavy Industries",
+   "market": "KR",
+   "name_ko": "삼성중공업"
+  },
+  {
+   "code": "032830",
+   "symbol": "032830.KS",
+   "name": "Samsung Life",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "삼성생명"
+  },
+  {
+   "code": "006400",
+   "symbol": "006400.KS",
+   "name": "Samsung SDI",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "삼성SDI"
+  },
+  {
+   "code": "018260",
+   "symbol": "018260.KS",
+   "name": "Samsung SDS",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "삼성에스디에스"
+  },
+  {
+   "code": "016360",
+   "symbol": "016360.KS",
+   "name": "Samsung Securities",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "삼성증권"
+  },
+  {
+   "code": "003230",
+   "symbol": "003230.KS",
+   "name": "Samyang Foods",
+   "sector": "Consumer Staples",
+   "market": "KR",
+   "name_ko": "삼양식품"
+  },
+  {
+   "code": "137310",
+   "symbol": "137310.KS",
+   "name": "SD Biosensor",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "에스디바이오센서"
+  },
+  {
+   "code": "001430",
+   "symbol": "001430.KS",
+   "name": "Seah Besteel",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "세아베스틸지주"
+  },
+  {
+   "code": "003030",
+   "symbol": "003030.KS",
+   "name": "Seah Steel Holdings",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "세아제강지주"
+  },
+  {
+   "code": "055550",
+   "symbol": "055550.KS",
+   "name": "Shinhan Financial",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "신한지주"
+  },
+  {
+   "code": "004170",
+   "symbol": "004170.KS",
+   "name": "Shinsegae",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "신세계"
+  },
+  {
+   "code": "034730",
+   "symbol": "034730.KS",
+   "name": "SK",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "SK"
+  },
+  {
+   "code": "326030",
+   "symbol": "326030.KS",
+   "name": "SK Biopharm",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "SK바이오팜"
+  },
+  {
+   "code": "302440",
+   "symbol": "302440.KS",
+   "name": "SK Bioscience",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "SK바이오사이언스"
+  },
+  {
+   "code": "285130",
+   "symbol": "285130.KS",
+   "name": "SK Chemicals",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "SK케미칼"
+  },
+  {
+   "code": "000660",
+   "symbol": "000660.KS",
+   "name": "SK Hynix",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "SK하이닉스"
+  },
+  {
+   "code": "361610",
+   "symbol": "361610.KS",
+   "name": "SK IE Technology",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "SK아이이테크놀로지"
+  },
+  {
+   "code": "096770",
+   "symbol": "096770.KS",
+   "name": "SK Innovation",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "SK이노베이션"
+  },
+  {
+   "code": "402340",
+   "symbol": "402340.KS",
+   "name": "SK Square",
+   "sector": "IT",
+   "market": "KR",
+   "name_ko": "SK스퀘어"
+  },
+  {
+   "code": "017670",
+   "symbol": "017670.KS",
+   "name": "SK Telecom",
+   "sector": "Communication Services",
+   "market": "KR",
+   "name_ko": "SK텔레콤"
+  },
+  {
+   "code": "011790",
+   "symbol": "011790.KS",
+   "name": "SKC",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "SKC"
+  },
+  {
+   "code": "005850",
+   "symbol": "005850.KS",
+   "name": "SL",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "에스엘"
+  },
+  {
+   "code": "010950",
+   "symbol": "010950.KS",
+   "name": "S-Oil",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "S-Oil"
+  },
+  {
+   "code": "003240",
+   "symbol": "003240.KS",
+   "name": "Taekwang Industrial",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "태광산업"
+  },
+  {
+   "code": "001440",
+   "symbol": "001440.KS",
+   "name": "Taihan Cable & Solution",
+   "sector": "Industrials",
+   "market": "KR",
+   "name_ko": "대한전선"
+  },
+  {
+   "code": "069260",
+   "symbol": "069260.KS",
+   "name": "TKG Huchems",
+   "sector": "Energy & Chemicals",
+   "market": "KR",
+   "name_ko": "TKG휴켐스"
+  },
+  {
+   "code": "316140",
+   "symbol": "316140.KS",
+   "name": "Woori Financial",
+   "sector": "Financials",
+   "market": "KR",
+   "name_ko": "우리금융지주"
+  },
+  {
+   "code": "008730",
+   "symbol": "008730.KS",
+   "name": "Youlchon Chemical",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "율촌화학"
+  },
+  {
+   "code": "000670",
+   "symbol": "000670.KS",
+   "name": "Young Poong",
+   "sector": "Steels & Materials",
+   "market": "KR",
+   "name_ko": "영풍"
+  },
+  {
+   "code": "111770",
+   "symbol": "111770.KS",
+   "name": "Youngone",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "영원무역"
+  },
+  {
+   "code": "009970",
+   "symbol": "009970.KS",
+   "name": "Youngone Holdings",
+   "sector": "Consumer Discretionary",
+   "market": "KR",
+   "name_ko": "영원무역홀딩스"
+  },
+  {
+   "code": "000100",
+   "symbol": "000100.KS",
+   "name": "Yuhan",
+   "sector": "Health Care",
+   "market": "KR",
+   "name_ko": "유한양행"
+  }
+ ]
+}
