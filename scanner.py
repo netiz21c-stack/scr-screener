@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
 """미국(S&P500+나스닥100) · 국장(코스피200) SCR 스크리너 — 스캔 스크립트.
 
-  python3 scanner.py                 # 전 종목 스캔 → docs/data.json
+  python3 scanner.py                 # 전 종목 스캔 → docs/data.json · docs/history.json
   python3 scanner.py --market US     # 미국만
   python3 scanner.py --limit 20      # 앞 20종목만(시험)
 
-데이터: 야후 파이낸스(yfinance) — 1H 6개월 · 1D 1년, 배치 다운로드.
+데이터: 야후 파이낸스(yfinance) — 1H 6개월 · 1D 5년, 배치 다운로드.
 판정: scr_core.analyze() — 내부 엔진 scr_v9_0_engine.py 와 같은 지표·봉 규칙.
+부가: GICS 11섹터 로테이션(1D·1W·1M) · 상위 10% 섹터 점유율 · 지수 대비 상대강도(RS) · 누적 기록
 """
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import os
 import sys
 import time
 import traceback
 import urllib.parse
+import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
-
-import urllib.request
 
 import pandas as pd
 import yfinance as yf
@@ -30,14 +32,25 @@ import scr_core as core
 HERE = os.path.dirname(os.path.abspath(__file__))
 UNIVERSE = os.path.join(HERE, "universe.json")
 OUT_JSON = os.path.join(HERE, "docs", "data.json")
+OUT_HIST = os.path.join(HERE, "docs", "history.json")
 
 CHUNK = 50
-P1H, P1D = "6mo", "1y"
+P1H, P1D = "6mo", "5y"
 RETRIES = 2
+HIST_DAYS = 90
+
+# 지수 대비 상대강도(RS) 벤치마크 — 미국 SPY·QQQ / 국장 코스피200
+BENCH_US = ["SPY", "QQQ"]
+BENCH_KR = ["^KS200", "069500.KS", "^KS11"]
+RS_W = (0.4, 0.3, 0.3)          # 20일·60일·120일 가중치
 
 
-def rows_from_frame(df, sym):
-    """yfinance 프레임 → [{t,o,h,l,c}] (중복 시각 제거, 결측 행 제거)."""
+def rows_from_frame(df, sym, tz=None):
+    """yfinance 프레임 → [{t,o,h,l,c}] (중복 시각 제거, 결측 행 제거).
+
+    일봉 인덱스는 tz 없는 날짜(00:00)라 **거래소 시간대**로 해석해야 한다(tz 인자).
+    UTC 로 밀면 미국 일봉이 하루 앞당겨져 주·월 경계가 틀어진다.
+    """
     try:
         sub = df[sym] if isinstance(df.columns, pd.MultiIndex) else df
     except Exception:
@@ -52,7 +65,7 @@ def rows_from_frame(df, sym):
         return []
     idx = sub.index
     if getattr(idx, "tz", None) is None:
-        idx = idx.tz_localize("UTC")
+        idx = idx.tz_localize(tz or core.NY_TZ)
     out, seen = [], set()
     for ts, o, h, l, c in zip(idx, sub["Open"].values, sub["High"].values,
                               sub["Low"].values, sub["Close"].values):
@@ -92,7 +105,7 @@ def yahoo_chart(symbol, interval, rng, include_prepost=True):
     return out
 
 
-def download(tickers, interval, period, label):
+def download(tickers, interval, period, label, tz=None):
     """청크 배치 다운로드 → {symbol: rows}. 실패분은 개별 재시도."""
     got = {}
     t0 = time.time()
@@ -103,7 +116,7 @@ def download(tickers, interval, period, label):
                 df = yf.download(part, period=period, interval=interval, group_by="ticker",
                                  threads=True, progress=False, auto_adjust=False)
                 for sym in part:
-                    rows = rows_from_frame(df, sym)
+                    rows = rows_from_frame(df, sym, tz)
                     if rows:
                         got[sym] = rows
                 break
@@ -123,7 +136,7 @@ def download(tickers, interval, period, label):
                     df = yf.download(sym, period=period, interval=interval,
                                      group_by="ticker", threads=False, progress=False,
                                      auto_adjust=False)
-                    rows = rows_from_frame(df, sym)
+                    rows = rows_from_frame(df, sym, tz)
                     if rows:
                         return sym, rows
                 except Exception:  # noqa: BLE001
@@ -145,6 +158,116 @@ def download(tickers, interval, period, label):
     return got
 
 
+# ------------------------------------------------------------------ 지수 대비 상대강도
+def bench_returns(rows):
+    """벤치마크 확정 일봉 → {20·60·120: 수익률(%)}."""
+    out = {}
+    for n in (20, 60, 120):
+        out[n] = ((rows[-1]["c"] / rows[-1 - n]["c"] - 1) * 100
+                  if len(rows) > n and rows[-1 - n]["c"] else None)
+    return out
+
+
+def apply_rs(rows, bench_list):
+    """행 목록에 지수 대비 초과수익(가중합)과 1~99 백분위 RS 를 붙인다."""
+    for r in rows:
+        ex = []
+        ok = True
+        for n, w in zip((20, 60, 120), RS_W):
+            s = r.get("r%d" % n)
+            bvals = [b.get(n) for b in bench_list if b.get(n) is not None]
+            if s is None or not bvals:
+                ok = False
+                break
+            ex.append((s - sum(bvals) / len(bvals)) * w)
+        r["rse"] = round(sum(ex), 2) if ok and ex else None
+    vals = sorted(x["rse"] for x in rows if x.get("rse") is not None)
+    n = len(vals)
+    if not n:
+        for r in rows:
+            r["rs"] = None
+        return
+    for r in rows:
+        if r.get("rse") is None:
+            r["rs"] = None
+            continue
+        i = bisect.bisect_right(vals, r["rse"])
+        r["rs"] = int(round(1 + 98.0 * (i - 1) / max(n - 1, 1)))
+
+
+# ------------------------------------------------------------------ 행 만들기
+def make_row(item, res, market):
+    """analyze() 결과 → data.json 행(dict)."""
+    return dict(
+        s=item["symbol"], n=item.get("name") or item["symbol"], nk=item.get("name_ko") or "",
+        m=market, sec=item.get("sec") or "ETC", sec_en=item.get("sec_en") or "",
+        sec_ko=item.get("sec_ko") or "",
+        idx=item.get("index") or [],
+        px=res["px"], chg=res["chg"],
+        b1=res["b1"], b4=res["b4"], b1h=res["b1h"], s4=res["s4"],
+        b1w=res["wb"], b1m=res["mb"],
+        k1=res["k1"], k4=res["k4"], kh=res["kh"], kw=res["kw"], rsi=res["rsi"],
+        z=res["z"], blk=res["blk"], fav=res["fav"], top=res["top"], score=res["score"],
+        r1=res["r1"], r20=res["r20"], r60=res["r60"], r120=res["r120"],
+        rw=res["rw"], rm=res["rm"],
+        lb=res.get("last_4h"), ld=res.get("last_1d"), n4=res.get("bars_4h"),
+    )
+
+
+# ------------------------------------------------------------------ 섹터 로테이션
+def sector_rotation(rows, sector_list, top_n):
+    """GICS 11섹터별 상위 10% 점유율 + 1D·1W·1M 리듬(SCR 평균·상승비율·평균수익률)."""
+    top = sorted(rows, key=lambda r: -r["score"])[:top_n]
+    cnt = Counter(r["sec"] for r in top)
+    out = []
+    for code, en, ko in sector_list:
+        grp = [r for r in rows if r["sec"] == code]
+
+        def agg(bkey, rkey):
+            bs = [r[bkey] for r in grp if r.get(bkey) is not None]
+            rs_ = [r[rkey] for r in grp if r.get(rkey) is not None]
+            return dict(
+                bull=round(sum(bs) / len(bs), 2) if bs else 0,
+                up=round(100.0 * sum(1 for b in bs if b >= 2) / len(bs), 1) if bs else 0,
+                ret=round(sum(rs_) / len(rs_), 2) if rs_ else 0,
+            )
+
+        out.append(dict(
+            code=code, en=en, ko=ko, n=len(grp),
+            top=cnt.get(code, 0),
+            share=round(100.0 * cnt.get(code, 0) / max(top_n, 1), 1),
+            d=agg("b1", "r1"), w=agg("b1w", "rw"), m=agg("b1m", "rm"),
+        ))
+    out.sort(key=lambda x: (-x["share"], -x["n"]))
+    for i, s in enumerate(out):
+        s["rank"] = i + 1
+    return out, top
+
+
+# ------------------------------------------------------------------ 누적 기록
+def load_history():
+    if not os.path.exists(OUT_HIST):
+        return []
+    try:
+        with open(OUT_HIST, encoding="utf-8") as f:
+            d = json.load(f)
+        days = d.get("days") or []
+        return days if isinstance(days, list) else []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def save_history(days, today, entry):
+    days = [d for d in days if d.get("date") != today]
+    days.append(entry)
+    days.sort(key=lambda d: d.get("date", ""))
+    days = days[-HIST_DAYS:]
+    with open(OUT_HIST, "w", encoding="utf-8") as f:
+        json.dump(dict(updated_kst=today, days=days), f, ensure_ascii=False,
+                  separators=(",", ":"))
+    return days
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--market", choices=["US", "KR", "ALL"], default="ALL")
@@ -161,18 +284,37 @@ def main():
     elif args.market == "KR":
         us = []
 
+    sectors = [(s["code"], s["en"], s["ko"]) for s in uni["sectors"]]
     t_all = time.time()
-    rows_out, meta_counts, missing, errors = [], {}, {}, []
+    rows_by_market, meta_counts, missing, errors = {}, {}, {}, []
+
+    # 벤치마크(지수) — RS 계산용
+    bench = {}
+    for market, syms, lst in (("US", BENCH_US, us), ("KR", BENCH_KR, kr)):
+        if not lst:
+            continue
+        got = download(syms, "1d", P1D, market + " 지수", core.NY_TZ if market == "US" else core.KST)
+        picked = None
+        for s in syms:
+            if got.get(s):
+                b = (core.drop_open_daily_us(got[s]) if market == "US"
+                     else core.drop_open_daily_kr(got[s]))
+                if len(b) > 130:
+                    picked = (s, bench_returns(b))
+                    break
+        bench[market] = picked
+        print("  [%s] 벤치마크 %s (1D %s)" % (market, picked[0] if picked else "없음",
+                                             len(got.get(syms[0]) or [])), flush=True)
 
     for market, lst in (("US", us), ("KR", kr)):
         if not lst:
             continue
         syms = [x["symbol"] for x in lst]
         print("== %s %d종목 ==" % (market, len(syms)), flush=True)
-        d1 = download(syms, "1h", P1H, market + " 1H")
-        dd = download(syms, "1d", P1D, market + " 1D")
+        d1 = download(syms, "1h", P1H, market + " 1H", core.NY_TZ if market == "US" else core.KST)
+        dd = download(syms, "1d", P1D, market + " 1D", core.NY_TZ if market == "US" else core.KST)
         ok = 0
-        miss = []
+        miss, rows = [], []
         for item in lst:
             sym = item["symbol"]
             r1h, r1d = d1.get(sym) or [], dd.get(sym) or []
@@ -186,21 +328,62 @@ def main():
                                  reason=res.get("reason") or "데이터 없음"))
                 continue
             ok += 1
-            rows_out.append(dict(
-                s=sym, n=item.get("name") or sym, nk=item.get("name_ko") or "",
-                m=market, sec=item.get("sector") or "",
-                idx=item.get("index") or [],
-                px=res["px"], chg=res["chg"],
-                b1=res["b1"], b4=res["b4"], b1h=res["b1h"], s4=res["s4"],
-                k1=res["k1"], k4=res["k4"], kh=res["kh"], kw=res["kw"], rsi=res["rsi"],
-                z=res["z"], blk=res["blk"], fav=res["fav"], top=res["top"], score=res["score"],
-                lb=res.get("last_4h"), ld=res.get("last_1d"), n4=res.get("bars_4h"),
-            ))
-        meta_counts[market] = dict(total=len(lst), ok=ok, failed=len(miss))
+            rows.append(make_row(item, res, market))
+        # 지수 대비 상대강도
+        bp = bench.get(market)
+        apply_rs(rows, [bp[1]] if bp else [])
+        meta_counts[market] = dict(total=len(lst), ok=ok, failed=len(miss),
+                                   bench=(bp[0] if bp else None))
         missing[market] = miss
-        print("  → %s 성공 %d / 실패 %d" % (market, ok, len(miss)), flush=True)
+        rows_by_market[market] = rows
+        print("  → %s 성공 %d / 실패 %d · RS 벤치마크 %s"
+              % (market, ok, len(miss), bp[0] if bp else "-"), flush=True)
 
+    rows_out = [r for m in ("US", "KR") for r in rows_by_market.get(m, [])]
     rows_out.sort(key=lambda r: (-r["score"], -r["b4"], r["s"]))
+
+    # ---- 섹터 로테이션 (시장별 상위 10%)
+    rotation = {}
+    for market in ("US", "KR"):
+        rows = rows_by_market.get(market) or []
+        if not rows:
+            continue
+        top_n = max(1, int(round(len(rows) * 0.10)))
+        rot, _top = sector_rotation(rows, sectors, top_n)
+        rotation[market] = dict(top_n=top_n, sectors=rot)
+
+    # ---- 누적 기록 — 직전 기록 대비 변화량
+    now = datetime.now(core.KST)
+    today = now.strftime("%Y-%m-%d")
+    days = load_history()
+    prev = None
+    if days:
+        cand = [d for d in days if d.get("date") != today]
+        prev = cand[-1] if cand else None
+    for market in rotation:
+        prev_shares = {}
+        if prev and isinstance(prev.get("markets", {}).get(market), dict):
+            prev_shares = {x["c"]: x.get("sh", 0)
+                           for x in (prev["markets"][market].get("top10") or [])}
+        for s in rotation[market]["sectors"]:
+            p = prev_shares.get(s["code"])
+            s["share_prev"] = p
+            s["share_delta"] = None if p is None else round(s["share"] - p, 1)
+
+    entry = {"date": today, "kst": now.strftime("%H:%M"), "markets": {}}
+    for market in rotation:
+        rows = rows_by_market.get(market) or []
+        entry["markets"][market] = dict(
+            scanned=len(rows),
+            h4_3=sum(1 for r in rows if r["b4"] >= 3),
+            top=sum(1 for r in rows if r["top"]),
+            z2=sum(1 for r in rows if r["z"] == "Z2"),
+            top10=[dict(c=s["code"], n=s["top"], sh=s["share"])
+                   for s in rotation[market]["sectors"]],
+            rs_top=[dict(s=r["s"], nk=r["nk"], rs=r["rs"]) for r in
+                    sorted([x for x in rows if x.get("rs")], key=lambda x: -x["rs"])[:5]],
+        )
+    days = save_history(days, today, entry)
 
     def count(pred):
         return sum(1 for r in rows_out if pred(r))
@@ -214,12 +397,12 @@ def main():
         z2=count(lambda r: r["z"] == "Z2"),
         short3=count(lambda r: r["s4"] >= 3),
         cool=count(lambda r: not r["blk"]),
+        rs80=count(lambda r: r.get("rs") is not None and r["rs"] >= 80),
         us_total=meta_counts.get("US", {}).get("total", 0),
         kr_total=meta_counts.get("KR", {}).get("total", 0),
         us_ok=meta_counts.get("US", {}).get("ok", 0),
         kr_ok=meta_counts.get("KR", {}).get("ok", 0),
     )
-    now = datetime.now(core.KST)
     payload = dict(
         meta=dict(
             generated_utc=now.astimezone(core.ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -227,6 +410,10 @@ def main():
             elapsed_s=round(time.time() - t_all, 1),
             summary=summary,
             missing=missing,
+            bench={m: (bench[m][0] if bench.get(m) else None) for m in bench},
+            sectors=[dict(code=c, en=en, ko=ko) for c, en, ko in sectors],
+            rotation=rotation,
+            history_days=len(days),
             rules=dict(
                 scr="Stoch(5,3) 상향턴/20선돌파 + CCI(20) 상향(<100) + SQZ(20) 상향(<0) = 3/3",
                 block="1H 빠른 %K >= 85 또는 주봉 빠른 %K >= 80 이면 신규 롱 차단",
@@ -234,6 +421,8 @@ def main():
                 z="SQZ Z1/Z2/Z3 = 음수 파동 상승반전 중 피크 대비 회복률 2/3·1/3 경계 (Z2=포착·조준)",
                 us="미국 정규장 확정봉(09:30~16:00 ET) 기준 4H Bar1 09:30~13:30 / Bar2 13:30~16:00",
                 kr="국장 정규장 확정봉(09:00~15:30 KST) 기준 4H Bar1 09:00~12:00 / Bar2 12:00~15:30",
+                rs="RS = 20·60·120거래일 지수 대비 초과수익률 가중합(0.4·0.3·0.3)의 시장 내 백분위(1~99). 미국 SPY·QQQ 평균, 국장 코스피200",
+                rotation="상위 10% = 시장별 종합 점수 상위 10% 종목. 1D·1W·1M = 일봉·주봉·월봉 SCR 평균·상승(2/3+) 비율·평균 수익률",
             ),
             universe_generated_at=uni.get("generated_at"),
             universe_sources=uni.get("sources"),
@@ -247,11 +436,17 @@ def main():
     os.replace(tmp, OUT_JSON)
 
     print("\n=== 결과 ===")
-    print("종목 %d (US %d / KR %d) · 4H 3/3 %d · 최상급 %d · SQZ Z2 %d · 3/3 숏 %d"
+    print("종목 %d (US %d / KR %d) · 4H 3/3 %d · 최상급 %d · SQZ Z2 %d · 3/3 숏 %d · RS80+ %d"
           % (summary["items"], summary["us"], summary["kr"], summary["h4_3"],
-             summary["top"], summary["z2"], summary["short3"]))
-    print("소요 %.1fs · 저장 %s (%.0f KB)"
-          % (time.time() - t_all, OUT_JSON, os.path.getsize(OUT_JSON) / 1024))
+             summary["top"], summary["z2"], summary["short3"], summary["rs80"]))
+    for m in ("US", "KR"):
+        if m in rotation:
+            r = rotation[m]
+            print("%s 상위10%%(%d) 섹터: %s" % (m, r["top_n"], ", ".join(
+                "%s %.0f%%" % (s["code"], s["share"]) for s in r["sectors"][:5])))
+    print("소요 %.1fs · data %.0fKB · history %.0fKB"
+          % (time.time() - t_all, os.path.getsize(OUT_JSON) / 1024,
+             os.path.getsize(OUT_HIST) / 1024))
     for m in ("US", "KR"):
         if m in meta_counts:
             print("%s 실패 %d: %s" % (m, meta_counts[m]["failed"],

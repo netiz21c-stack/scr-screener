@@ -20,6 +20,9 @@ SCR 3단 매매법의 신호를 한 화면에 모아 보여 주는 모바일 웹
 | **SQZ Z1/Z2/Z3** | SQZ 음수 파동 상승 반전 중 피크 대비 회복률 — 2/3 초과 Z1(관심), 1/3~2/3 **Z2(포착·조준)**, 1/3 미만 Z3(0선 직전) |
 | **👑 최상급** | 4H 3/3 + 1H 2/3 이상 + 1D 우호(Stoch<80 이면서 1D 2/3+ 또는 SQZ 음수 상승반전 또는 Stoch 상승) + 비과열 |
 | **종합 점수** | 4H SCR×10 + 1H SCR×7 + 1D SCR×5 + SQZ(Z2 10·Z3 6·Z1 3) + 1D 우호 12 + 비과열 8 + 4H·1H 정렬 4 |
+| **RS(상대강도)** | 20·60·120거래일 **지수 대비 초과수익률** 가중합(0.4·0.3·0.3)의 시장 내 백분위 1~99. 미국 SPY·QQQ 평균, 국장 KODEX200(069500.KS) |
+| **섹터 로테이션** | GICS 11섹터별 **상위 10%(미국 52·국장 20종목) 점유율** + 1D·1W·1M SCR 평균·상승(2/3+) 비율·평균 수익률 |
+| **누적 기록** | `docs/history.json` — 날짜별 상위 10% 섹터 비중·4H 3/3·최상급 수·RS 상위 종목. 최근 90일, 같은 날 재실행은 덮어쓰기 |
 
 ### 봉(확정봉) 규칙
 
@@ -33,12 +36,15 @@ SCR 3단 매매법의 신호를 한 화면에 모아 보여 주는 모바일 웹
 ## 구성
 
 ```
-scanner.py            전 종목 스캔 → docs/data.json
+scanner.py            전 종목 스캔 → docs/data.json · docs/history.json
 scr_core.py           지표·봉 처리 (내부 엔진 scr_v9_0_engine.py 와 같은 수식)
-build_universe.py     유니버스 갱신 → universe.json
-universe.json         미국 518 + 국장 199 (S&P500·NDX100·코스피200)
-docs/index.html       모바일 웹앱 (390×844 기준 · 다크/베이지)
+gics.py               GICS 11개 섹터 표준(영문·한글·코드) + 표기 정규화
+build_universe.py     유니버스 갱신 → universe.json (섹터는 GICS 11로 통일)
+backfill.py           지난 N거래일 기록 재계산 → history.json (미래정보 없이 그날 봉만 사용)
+universe.json         미국 518 + 국장 200 (S&P500·NDX100·코스피200)
+docs/index.html       모바일 웹앱 (390×844 기준 · 다크/베이지 · 종목/섹터 로테이션)
 docs/data.json        스캔 결과 (Actions 가 자동 갱신)
+docs/history.json     누적 기록 90일 (Actions 가 자동 갱신)
 ```
 
 ## 로컬 실행
@@ -48,7 +54,10 @@ pip install -r requirements.txt
 python3 scanner.py            # 전 종목 → docs/data.json (약 2분)
 python3 scanner.py --limit 20 # 시험
 python3 build_universe.py     # 지수 편입·편출 반영 (6·12월 정기변경 후)
+python3 backfill.py --days 10 # 누적 기록 백필(그날까지의 봉만 사용 · 저장소에는 이미 8일치 포함)
 ```
+
+소요 시간(718종목 + 지수 4개): **약 1분 50초**, 누락 0건 (로컬 실측).
 
 `build_universe.py` 는 위키백과의 S&P 500 · 나스닥100 · 코스피200 구성종목 표와
 네이버 증권 API(국장 한글명)를 읽습니다. 실행 후 `universe.json` 을 커밋하면 됩니다.

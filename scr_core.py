@@ -180,6 +180,55 @@ def sqz_zone(qvals):
     return dict(zone=zone, rem=round(rem, 4), peak=round(peak, 6), curr=round(cur, 6), prev=round(prev, 6))
 
 
+def weekly_bars(rows_1d, tz=NY_TZ, now=None):
+    """일봉 → ISO 주봉. 아직 끝나지 않은 이번 주 봉은 버린다(확정 주봉만)."""
+    weeks, cur = [], None
+    for x in rows_1d:
+        d = datetime.fromtimestamp(int(x["t"]), tz)
+        iso = d.isocalendar()
+        wk = (iso[0], iso[1])
+        if cur is None or wk != cur["wk"]:
+            if cur is not None:
+                weeks.append(cur)
+            cur = dict(wk=wk, t=x["t"], o=x["o"], h=x["h"], l=x["l"], c=x["c"])
+        else:
+            cur["h"] = max(cur["h"], x["h"])
+            cur["l"] = min(cur["l"], x["l"])
+            cur["c"] = x["c"]
+    if cur is not None:
+        weeks.append(cur)
+    if weeks and rows_1d:
+        now = now if now is not None else datetime.now(tz)
+        last = datetime.fromtimestamp(int(rows_1d[-1]["t"]), tz)
+        if last.isocalendar()[:2] == now.isocalendar()[:2]:
+            weeks = weeks[:-1]                      # 이번 주는 아직 진행 중
+    return [dict(t=w["t"], o=w["o"], h=w["h"], l=w["l"], c=w["c"]) for w in weeks]
+
+
+def monthly_bars(rows_1d, tz=NY_TZ, now=None):
+    """일봉 → 월봉(달력 월). 아직 끝나지 않은 이번 달 봉은 버린다(확정 월봉만)."""
+    months, cur = [], None
+    for x in rows_1d:
+        d = datetime.fromtimestamp(int(x["t"]), tz)
+        key = (d.year, d.month)
+        if cur is None or key != cur["key"]:
+            if cur is not None:
+                months.append(cur)
+            cur = dict(key=key, t=x["t"], o=x["o"], h=x["h"], l=x["l"], c=x["c"])
+        else:
+            cur["h"] = max(cur["h"], x["h"])
+            cur["l"] = min(cur["l"], x["l"])
+            cur["c"] = x["c"]
+    if cur is not None:
+        months.append(cur)
+    if months and rows_1d:
+        now = now if now is not None else datetime.now(tz)
+        last = datetime.fromtimestamp(int(rows_1d[-1]["t"]), tz)
+        if (last.year, last.month) == (now.year, now.month):
+            months = months[:-1]                    # 이번 달은 아직 진행 중
+    return [dict(t=m["t"], o=m["o"], h=m["h"], l=m["l"], c=m["c"]) for m in months]
+
+
 def weekly_stoch(rows_1d, tz=NY_TZ):
     """주봉 빠른 %K(5) — 진행 중인 이번 주 봉은 마지막 종가까지."""
     weeks, cur = [], None
@@ -455,6 +504,29 @@ def drop_open_daily_kr(rows, now=None):
     return rows
 
 
+
+def _trim_open_bars(bars, now_ts, market):
+    """진행 중인 마지막 1H 봉을 버린다(확정봉만). 미국 16:00(조기 13:00)·국장 15:30 장 마감을 안다."""
+    out = list(bars)
+    while out:
+        t = int(out[-1]["t"])
+        d = datetime.fromtimestamp(t, NY_TZ if market == "US" else KST)
+        if market == "US":
+            ch, cm = (13, 0) if is_early_close(d.date()) else (16, 0)
+        else:
+            ch, cm = 15, 30
+        sess_end = d.replace(hour=ch, minute=cm, second=0, microsecond=0).timestamp()
+        if market == "KR" and d.time() >= datetime.strptime("14:00", "%H:%M").time():
+            end = sess_end                      # 14:00 봉은 15:30 까지
+        else:
+            end = min(t + 3600, sess_end)
+        if end > now_ts:
+            out.pop()
+        else:
+            break
+    return out
+
+
 # ------------------------------------------------------------------ 종목 판정
 def analyze(rows_1h, rows_1d, market, now=None):
     """한 종목의 1D · 4H · 1H SCR 상태와 과열·SQZ 구간을 계산한다.
@@ -463,14 +535,17 @@ def analyze(rows_1h, rows_1d, market, now=None):
     """
     tz = NY_TZ if market == "US" else KST
     now_utc = now if now is not None else datetime.now(tz)
+    now_ts = now_utc.timestamp()
     if market == "US":
-        h1_rows = regular_1h_us(rows_1h)
-        c4 = agg_4h_us(rows_1h, now_utc.timestamp())
+        h1_raw = regular_1h_us(rows_1h)
+        h1_rows = _trim_open_bars(h1_raw, now_ts, "US")
+        c4 = agg_4h_us(rows_1h, now_ts)
         l1d = drop_open_daily_us(rows_1d, now_utc)
     else:
         l1d = drop_open_daily_kr(rows_1d, now_utc)
-        h1_rows = regular_1h_kr(rows_1h, l1d, now_utc)
-        c4 = agg_4h_kr(h1_rows, now_utc.timestamp())
+        h1_raw = regular_1h_kr(rows_1h, l1d, now_utc)
+        h1_rows = _trim_open_bars(h1_raw, now_ts, "KR")
+        c4 = agg_4h_kr(h1_raw, now_ts)
 
     if len(l1d) < 30:
         return dict(ok=False, reason="일봉 부족(%d)" % len(l1d))
@@ -502,17 +577,42 @@ def analyze(rows_1h, rows_1d, market, now=None):
     # 현재가·등락률 — 일봉 확정 종가 기준(장중이면 1H 마지막 확정봉)
     px = l1d[-1]["c"]
     chg = (px / l1d[-2]["c"] - 1) * 100 if len(l1d) >= 2 and l1d[-2]["c"] else None
-    if h1_rows:
-        last_h = datetime.fromtimestamp(int(h1_rows[-1]["t"]), tz).date()
+    if h1_raw:
+        last_h = datetime.fromtimestamp(int(h1_raw[-1]["t"]), tz).date()
         last_d = datetime.fromtimestamp(int(l1d[-1]["t"]), tz).date()
         if last_h > last_d:
-            px = h1_rows[-1]["c"]
+            px = h1_raw[-1]["c"]
             chg = (px / l1d[-1]["c"] - 1) * 100 if l1d[-1]["c"] else None
 
     zpts = 10 if (zone and zone["zone"] == "Z2") else 6 if (zone and zone["zone"] == "Z3") else \
         3 if (zone and zone["zone"] == "Z1") else 0
     score = int(round(b4[-1] * 10 + bh[-1] * 7 + b1[-1] * 5 + zpts + (12 if fav_1d else 0)
                       + (0 if blocked else 8) + (4 if (b4[-1] >= 2 and bh[-1] >= 2) else 0)))
+
+    # 주봉·월봉 SCR(확정 봉) + 기간 수익률 — 섹터 로테이션·RS 계산용
+    wb = mb = None
+    rw = rm = None
+    try:
+        w = weekly_bars(l1d, tz, now_utc)
+        if len(w) >= 25:
+            wb = scr_series(w)[0][-1]
+        if len(w) >= 2 and w[-2]["c"]:
+            rw = (w[-1]["c"] / w[-2]["c"] - 1) * 100
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        m = monthly_bars(l1d, tz, now_utc)
+        if len(m) >= 25:
+            mb = scr_series(m)[0][-1]
+        if len(m) >= 2 and m[-2]["c"]:
+            rm = (m[-1]["c"] / m[-2]["c"] - 1) * 100
+    except Exception:  # noqa: BLE001
+        pass
+
+    def _ret(n):
+        if len(l1d) > n and l1d[-1 - n]["c"]:
+            return (l1d[-1]["c"] / l1d[-1 - n]["c"] - 1) * 100
+        return None
 
     r = rsi(l1d, 14)[-1]
     return dict(
@@ -526,6 +626,10 @@ def analyze(rows_1h, rows_1d, market, now=None):
         z=(zone or {}).get("zone"),
         blk=blocked, fav=fav_1d, top=top, score=score,
         px=round(px, 3), chg=None if chg is None else round(chg, 2),
+        r1=None if len(l1d) < 2 or not l1d[-2]["c"] else round((l1d[-1]["c"] / l1d[-2]["c"] - 1) * 100, 2),
+        r20=_ret(20), r60=_ret(60), r120=_ret(120),
+        wb=wb, mb=mb,
+        rw=None if rw is None else round(rw, 2), rm=None if rm is None else round(rm, 2),
         bars_4h=len(c4), last_4h=datetime.fromtimestamp(int(c4[-1]["end_t"]), KST).strftime("%m-%d %H:%M"),
         last_1d=datetime.fromtimestamp(int(l1d[-1]["t"]), KST).strftime("%Y-%m-%d"),
     )
