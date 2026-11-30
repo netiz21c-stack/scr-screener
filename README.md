@@ -62,6 +62,19 @@ python3 backfill.py --days 10 # 누적 기록 백필(그날까지의 봉만 사�
 `build_universe.py` 는 위키백과의 S&P 500 · 나스닥100 · 코스피200 구성종목 표와
 네이버 증권 API(국장 한글명)를 읽습니다. 실행 후 `universe.json` 을 커밋하면 됩니다.
 
+
+## 자동 스캔 (GitHub Actions) — 최초 1회 설정
+
+`ci/scan.yml` 이 워크플로 원본입니다. Pickle(GitHub App)에는 `workflows` 권한이 없어
+이 파일을 대신 올릴 수 없으므로, **최초 1회만** 다음과 같이 추가하면 됩니다.
+
+1. `ci/scan.yml` 내용을 복사
+2. https://github.com/netiz21c-stack/scr-screener/new/main?filename=.github/workflows/scan.yml → 붙여넣기 → Commit
+3. 이후 매일 **07:00 KST**(미국장 마감 후) · **16:00 KST**(국장 마감 후) 자동 실행 + 수동 실행(`workflow_dispatch`)
+
+워크플로는 `docs/data.json`·`docs/history.json` 을 main 에 커밋하고, 같은 파일을 `gh-pages` 브랜치에도 복사합니다
+(GitHub Pages 가 어느 쪽을 보고 있어도 최신 상태 유지).
+
 ## 데이터 출처
 
 - 시세: Yahoo Finance (1H 6개월 · 1D 1년)
