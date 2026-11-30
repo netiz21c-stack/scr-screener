@@ -34,7 +34,7 @@ jobs:
       - name: 스캔 (미국 S&P500·NDX100 + 국장 코스피200)
         run: python scanner.py
 
-      - name: 결과 커밋
+      - name: 결과 커밋 (main)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -43,5 +43,22 @@ jobs:
             echo "변경 없음 — 커밋 생략"
           else
             git commit -m "scan: $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            git push origin HEAD:main
+          fi
+
+      - name: gh-pages 동기화 (Pages 가 gh-pages 를 보고 있는 경우 대비)
+        run: |
+          if ! git fetch origin gh-pages; then echo "gh-pages 없음 — 생략"; exit 0; fi
+          rm -rf /tmp/pg
+          git worktree add --detach /tmp/pg origin/gh-pages
+          cp docs/index.html docs/data.json docs/history.json /tmp/pg/
+          cd /tmp/pg
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "gh-pages 변경 없음"
+          else
+            git commit -m "pages: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push origin HEAD:gh-pages
           fi
