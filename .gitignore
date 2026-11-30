@@ -5,3 +5,4 @@ docs/data.json.tmp
 .pytest_cache/
 _t*.py
 _u*.py
+.github/workflows/
