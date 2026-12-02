@@ -37,7 +37,9 @@ def main():
         uni = json.load(f)
     sectors = [(s["code"], s["en"], s["ko"]) for s in uni["sectors"]]
     days = S.load_history()
-    have = {d.get("date") for d in days}
+    have = {}                       # {날짜: {기록된 시장}} — 한쪽 시장만 있는 날도 나머지를 채운다
+    for d in days:
+        have.setdefault(d.get("date"), set()).update((d.get("markets") or {}).keys())
     added = {}
 
     for market, lst, bench_syms in (("US", uni["us"], S.BENCH_US), ("KR", uni["kr"], S.BENCH_KR)):
@@ -56,14 +58,18 @@ def main():
                     brows = b
                     break
         dates = trading_dates(brows or [], tz, args.days + 1)
-        today = datetime.now(tz).date()
-        dates = [d for d in dates if d < today][-args.days:]
+        now_tz = datetime.now(tz)
+        # 그날 '마감 직후' 시점이 이미 지난 날짜만 대상(뉴욕 저녁 = 미장 당일 마감 후 포함)
+        dates = [d for d in dates
+                 if datetime(d.year, d.month, d.day,
+                             16 if market == "US" else 15,
+                             20 if market == "US" else 50, tzinfo=tz) < now_tz][-args.days:]
         print("  대상 날짜:", ", ".join(str(d) for d in dates), flush=True)
 
         for D in dates:
             ds = D.isoformat()
-            if ds in have:
-                print("  %s 이미 기록됨 — 건너뜀" % ds)
+            if market in have.get(ds, set()):
+                print("  %s %s 이미 기록됨 — 건너뜀" % (ds, market))
                 continue
             cutoff = datetime(D.year, D.month, D.day,
                               16 if market == "US" else 15,
@@ -101,9 +107,13 @@ def main():
                 ds, len(rows), ", ".join("%s %.0f%%" % (s["code"], s["share"]) for s in rot[:4])),
                 flush=True)
 
+    base = {d.get("date"): d for d in days}
     for ds in sorted(added):
+        old = base.get(ds) or {}
+        merged = dict(old.get("markets") or {})
+        merged.update(added[ds])          # 같은 날짜에 한 시장만 있던 기록은 보존하고 합친다
         days = [d for d in days if d.get("date") != ds]
-        days.append(dict(date=ds, kst="(재계산)", backfill=True, markets=added[ds]))
+        days.append(dict(date=ds, kst=old.get("kst") or "(재계산)", backfill=True, markets=merged))
     days.sort(key=lambda d: d.get("date", ""))
     days = days[-S.HIST_DAYS:]
     with open(S.OUT_HIST, "w", encoding="utf-8") as f:
