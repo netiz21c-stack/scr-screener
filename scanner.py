@@ -46,7 +46,7 @@ RS_W = (0.4, 0.3, 0.3)          # 20일·60일·120일 가중치
 
 
 def rows_from_frame(df, sym, tz=None):
-    """yfinance 프레임 → [{t,o,h,l,c}] (중복 시각 제거, 결측 행 제거).
+    """yfinance 프레임 → [{t,o,h,l,c,v}] (중복 시각 제거, 결측 행 제거).
 
     일봉 인덱스는 tz 없는 날짜(00:00)라 **거래소 시간대**로 해석해야 한다(tz 인자).
     UTC 로 밀면 미국 일봉이 하루 앞당겨져 주·월 경계가 틀어진다.
@@ -60,20 +60,24 @@ def rows_from_frame(df, sym, tz=None):
     need = ["Open", "High", "Low", "Close"]
     if any(k not in sub.columns for k in need):
         return []
-    sub = sub[need].dropna()
+    # Volume 은 VCP(거래량 마름·돌파 배수) 분석에 쓴다 — 없으면 0 으로 채운다.
+    hasv = "Volume" in sub.columns
+    sub = sub[(need + (["Volume"] if hasv else []))].dropna(subset=need)
     if not len(sub):
         return []
     idx = sub.index
     if getattr(idx, "tz", None) is None:
         idx = idx.tz_localize(tz or core.NY_TZ)
+    vol = sub["Volume"].values if hasv else [0.0] * len(sub)
     out, seen = [], set()
-    for ts, o, h, l, c in zip(idx, sub["Open"].values, sub["High"].values,
-                              sub["Low"].values, sub["Close"].values):
+    for ts, o, h, l, c, v in zip(idx, sub["Open"].values, sub["High"].values,
+                                 sub["Low"].values, sub["Close"].values, vol):
         t = int(ts.timestamp())
         if t in seen:
             continue
         seen.add(t)
-        out.append(dict(t=t, o=float(o), h=float(h), l=float(l), c=float(c)))
+        out.append(dict(t=t, o=float(o), h=float(h), l=float(l), c=float(c),
+                        v=float(v) if v == v and v is not None else 0.0))   # NaN 가드
     out.sort(key=lambda x: x["t"])
     return out
 
@@ -93,6 +97,7 @@ def yahoo_chart(symbol, interval, rng, include_prepost=True):
     ts = res.get("timestamp") or []
     q = (res.get("indicators") or {}).get("quote") or [{}]
     q = q[0]
+    vols = q.get("volume") or []
     out = []
     for i, t in enumerate(ts):
         try:
@@ -101,7 +106,12 @@ def yahoo_chart(symbol, interval, rng, include_prepost=True):
             continue
         if None in (o, h, l, c):
             continue
-        out.append(dict(t=int(t), o=float(o), h=float(h), l=float(l), c=float(c)))
+        try:
+            v = vols[i]
+        except (IndexError, TypeError):
+            v = None
+        out.append(dict(t=int(t), o=float(o), h=float(h), l=float(l), c=float(c),
+                        v=float(v) if v is not None else 0.0))
     return out
 
 
@@ -314,7 +324,7 @@ def main():
         d1 = download(syms, "1h", P1H, market + " 1H", core.NY_TZ if market == "US" else core.KST)
         dd = download(syms, "1d", P1D, market + " 1D", core.NY_TZ if market == "US" else core.KST)
         ok = 0
-        miss, rows = [], []
+        miss, rows, daily = [], [], {}
         for item in lst:
             sym = item["symbol"]
             r1h, r1d = d1.get(sym) or [], dd.get(sym) or []
@@ -328,10 +338,14 @@ def main():
                                  reason=res.get("reason") or "데이터 없음"))
                 continue
             ok += 1
+            daily[sym] = core.confirmed_daily(r1d, market)
             rows.append(make_row(item, res, market))
         # 지수 대비 상대강도
         bp = bench.get(market)
         apply_rs(rows, [bp[1]] if bp else [])
+        # VCP — 일봉 + RS 백분위로 판정(SCR 행에 필드 추가)
+        for r in rows:
+            r.update(core.analyze_vcp(daily.get(r["s"]), r.get("rs")))
         meta_counts[market] = dict(total=len(lst), ok=ok, failed=len(miss),
                                    bench=(bp[0] if bp else None))
         missing[market] = miss
@@ -398,6 +412,9 @@ def main():
         short3=count(lambda r: r["s4"] >= 3),
         cool=count(lambda r: not r["blk"]),
         rs80=count(lambda r: r.get("rs") is not None and r["rs"] >= 80),
+        vcp_brk=count(lambda r: r.get("vcp_state") == "breakout"),
+        vcp_set=count(lambda r: r.get("vcp_state") == "setup"),
+        vcp_trend=count(lambda r: r.get("vcp_trend")),
         us_total=meta_counts.get("US", {}).get("total", 0),
         kr_total=meta_counts.get("KR", {}).get("total", 0),
         us_ok=meta_counts.get("US", {}).get("ok", 0),
@@ -419,6 +436,10 @@ def main():
                 block="1H 빠른 %K >= 85 또는 주봉 빠른 %K >= 80 이면 신규 롱 차단",
                 top="👑 최상급 = 4H 3/3 + 1H 2/3+ + 1D 우호(Stoch<80 & (1D 2/3+ 또는 SQZ 음수 상승반전 또는 Stoch 상승)) + 비과열",
                 z="SQZ Z1/Z2/Z3 = 음수 파동 상승반전 중 피크 대비 회복률 2/3·1/3 경계 (Z2=포착·조준)",
+                vcp="VCP 트렌드 템플릿 = 종가 > SMA50 > SMA150 > SMA200 · SMA200 20거래일 전 대비 상승/유지 · 52주 저점 대비 +25% 이상 · 52주 고점 대비 -20% 이내",
+                vcp_brk="🚀 VCP 돌파 = 정배열 + 변동성 응축(최근 10일 BBW/직전 50일 BBW <= 0.80 또는 최근 10일 가격폭/직전 50일 평균 10일 폭 <= 0.65) + 직전 20일 피벗 고점(또는 볼린저 상단) 돌파 + 당일 거래량 >= 1.4x(50일 평균)",
+                vcp_set="🎯 VCP 대기 = 정배열 + 응축/거래량 마름(직전 10일 평균 <= 0.90x 50일 평균) + 피벗 고점 -5% 이내 근접",
+                vcp_score="VCP 점수 = 정배열 25 + RS 25 + 52주 고점 근접 20 + 응축도 20 + 거래량(마름·확장) 10",
                 us="미국 정규장 확정봉(09:30~16:00 ET) 기준 4H Bar1 09:30~13:30 / Bar2 13:30~16:00",
                 kr="국장 정규장 확정봉(09:00~15:30 KST) 기준 4H Bar1 09:00~12:00 / Bar2 12:00~15:30",
                 rs="RS = 20·60·120거래일 지수 대비 초과수익률 가중합(0.4·0.3·0.3)의 시장 내 백분위(1~99). 미국 SPY·QQQ 평균, 국장 코스피200",
@@ -439,6 +460,8 @@ def main():
     print("종목 %d (US %d / KR %d) · 4H 3/3 %d · 최상급 %d · SQZ Z2 %d · 3/3 숏 %d · RS80+ %d"
           % (summary["items"], summary["us"], summary["kr"], summary["h4_3"],
              summary["top"], summary["z2"], summary["short3"], summary["rs80"]))
+    print("VCP · 🚀 돌파 %d · 🎯 대기 %d · 정배열 %d"
+          % (summary["vcp_brk"], summary["vcp_set"], summary["vcp_trend"]))
     for m in ("US", "KR"):
         if m in rotation:
             r = rotation[m]

@@ -33,6 +33,14 @@ D1_STOCH_MAX = 80.0
 H4_STOCH_HOT = 85.0
 SQZ_ZONE_EDGE_1, SQZ_ZONE_EDGE_2 = 2.0 / 3.0, 1.0 / 3.0
 
+# VCP(변동성 축소 패턴) 임계값 — 미너비니 SEPA 트렌드 템플릿 + 피벗 돌파
+VCP_PIVOT_N = 20          # 피벗 고점 = 직전 20거래일 고가(당일 제외)
+VCP_W52 = 252             # 52주 = 252거래일
+VCP_TIGHT_BBW = 0.80      # 최근 10일 BBW / 직전 50일 BBW <= 0.80 = 응축
+VCP_TIGHT_RNG = 0.65      # 최근 10일 가격폭 / 직전 50일 가격폭 <= 0.65 = 응축
+VCP_DRY = 0.90            # 직전 10일 평균 거래량 / 50일 평균 <= 0.90 = 거래량 마름
+VCP_BRK_VOL = 1.4         # 돌파 당일 거래량 >= 1.4x (50일 평균)
+
 # ------------------------------------------------------------------ 지표
 
 
@@ -505,6 +513,12 @@ def drop_open_daily_kr(rows, now=None):
 
 
 
+def confirmed_daily(rows_1d, market, now=None):
+    """확정 일봉만 남긴다(장중 미완성 봉 제외). analyze() 내부와 같은 규칙."""
+    return (drop_open_daily_us(rows_1d, now) if market == "US"
+            else drop_open_daily_kr(rows_1d, now))
+
+
 def _trim_open_bars(bars, now_ts, market):
     """진행 중인 마지막 1H 봉을 버린다(확정봉만). 미국 16:00(조기 13:00)·국장 15:30 장 마감을 안다."""
     out = list(bars)
@@ -633,3 +647,136 @@ def analyze(rows_1h, rows_1d, market, now=None):
         bars_4h=len(c4), last_4h=datetime.fromtimestamp(int(c4[-1]["end_t"]), KST).strftime("%m-%d %H:%M"),
         last_1d=datetime.fromtimestamp(int(l1d[-1]["t"]), KST).strftime("%Y-%m-%d"),
     )
+
+# ------------------------------------------------------------------ VCP (Volatility Contraction Pattern)
+def bollinger(candles, n=20, k=2.0):
+    """볼린저 밴드 → [(하단, 상단, BBW%)]. BBW = 4σ/중심 * 100 (폭 비교용)."""
+    closes = [x["c"] for x in candles]
+    mid = sma(closes, n)
+    out = []
+    for i in range(len(closes)):
+        if mid[i] is None or not mid[i]:
+            out.append((None, None, None))
+            continue
+        w = closes[i - n + 1:i + 1]
+        m = mid[i]
+        sd = (sum((v - m) ** 2 for v in w) / n) ** 0.5
+        out.append((m - k * sd, m + k * sd, 4.0 * sd / m * 100.0))
+    return out
+
+
+def _avg(vals):
+    vals = [v for v in vals if v is not None]
+    return sum(vals) / len(vals) if vals else None
+
+
+def analyze_vcp(l1d, rs=None):
+    """일봉(확정봉) 기반 VCP 스캔 — 마크 미너비니 SEPA 트렌드 템플릿 + 변동성 응축 + 피벗 돌파.
+
+    l1d : [{t,o,h,l,c,v}] 확정 일봉(오래된 순)
+    rs  : 지수 대비 상대강도 백분위(1~99, 없으면 None)
+
+    반환: vcp_state(breakout/setup/None), vcp_score(0~100), pct_hi52(52주 고점 대비 %),
+          vol_x(당일 거래량 / 50일 평균), tight_ratio(최근 10일 BBW / 직전 50일 BBW),
+          pivot(직전 20일 고점), dist_pivot(피벗 대비 %), vcp_trend/vcp_tight/vcp_dry
+    """
+    out = dict(vcp_state=None, vcp_score=0, pct_hi52=None, vol_x=None,
+               tight_ratio=None, tight_by=None, pivot=None, dist_pivot=None,
+               vcp_trend=False, vcp_tight=False, vcp_dry=False)
+    n = len(l1d or [])
+    if n < 60:
+        return out
+
+    closes = [x["c"] for x in l1d]
+    highs = [x["h"] for x in l1d]
+    lows = [x["l"] for x in l1d]
+    vols = [float(x.get("v") or 0.0) for x in l1d]
+    close = closes[-1]
+
+    # ---- 1) 트렌드 템플릿(정배열)
+    s50, s150, s200 = sma(closes, 50), sma(closes, 150), sma(closes, 200)
+    c1 = s50[-1] is not None and close > s50[-1]
+    c2 = s50[-1] is not None and s150[-1] is not None and s50[-1] > s150[-1]
+    c3 = s150[-1] is not None and s200[-1] is not None and s150[-1] > s200[-1]
+    c4 = (s200[-1] is not None and n > 20 and s200[-21] is not None
+          and s200[-1] >= s200[-21])                     # 200일선 20거래일 전 대비 상승/유지
+
+    w = min(n, VCP_W52)
+    lo52, hi52 = min(lows[-w:]), max(highs[-w:])
+    pct_lo52 = (close / lo52 - 1) * 100 if lo52 else None
+    pct_hi52 = (close / hi52 - 1) * 100 if hi52 else None
+    c5 = pct_lo52 is not None and pct_lo52 >= 25          # 52주 저점 대비 +25% 이상
+    c6 = pct_hi52 is not None and pct_hi52 >= -20         # 52주 고점 대비 -20% 이내
+    trend = bool(c1 and c2 and c3 and c4 and c5 and c6)
+    out["pct_hi52"] = None if pct_hi52 is None else round(pct_hi52, 2)
+    out["vcp_trend"] = trend
+
+    # ---- 2) 변동성 축소(응축) — 오늘 봉을 뺀 베이스 구간만으로 측정
+    #      BBW(20): 최근 10일 평균 ÷ 직전 50일 평균. 가격폭: 최근 10일 고저폭 ÷ 직전 50일의 평균 10일 폭.
+    tight_ratio = rng_ratio = None
+    if n >= 62:
+        bbw = [b[2] for b in bollinger(l1d[:-1], 20)]
+        short = _avg(bbw[-10:])                    # 최근 10일(오늘 제외)
+        long_ = _avg(bbw[-60:-10])                 # 직전 50일
+        if short is not None and long_:
+            tight_ratio = short / long_
+    if n >= 69:
+        rng_short = max(highs[-11:-1]) - min(lows[-11:-1])
+        rolls = [max(highs[i - 9:i + 1]) - min(lows[i - 9:i + 1])
+                 for i in range(n - 60, n - 10)]     # 직전 50일의 롤링 10일 폭
+        rng_mean = _avg(rolls)
+        if rng_mean:
+            rng_ratio = rng_short / rng_mean
+    tight = ((tight_ratio is not None and tight_ratio <= VCP_TIGHT_BBW) or
+             (rng_ratio is not None and rng_ratio <= VCP_TIGHT_RNG))
+    out["tight_ratio"] = None if tight_ratio is None else round(tight_ratio, 2)
+    out["vcp_tight"] = bool(tight)
+    bbw_ok = tight_ratio is not None and tight_ratio <= VCP_TIGHT_BBW
+    rng_ok = rng_ratio is not None and rng_ratio <= VCP_TIGHT_RNG
+    out["tight_by"] = ("both" if (bbw_ok and rng_ok) else "bbw" if bbw_ok
+                       else "range" if rng_ok else None)
+
+    # ---- 3) 거래량 마름 — 돌파일 직전 10거래일 평균 vs 50일 평균
+    vol_x, dry = None, False
+    if n >= 52 and sum(vols[-51:-1]) > 0:
+        vol50 = _avg(vols[-51:-1])
+        vol10 = _avg(vols[-11:-1])
+        if vol50:
+            if vols[-1] > 0:                       # 당일 거래량 0(데이터 결손)이면 배수 없음
+                vol_x = vols[-1] / vol50
+            dry = vol10 is not None and vol10 <= VCP_DRY * vol50
+    out["vol_x"] = None if vol_x is None else round(vol_x, 2)
+    out["vcp_dry"] = bool(dry)
+
+    # ---- 4) 피벗 고점 / 볼린저 상단
+    pivot = max(highs[-(VCP_PIVOT_N + 1):-1]) if n >= VCP_PIVOT_N + 1 else None
+    dist_pivot = (close / pivot - 1) * 100 if pivot else None
+    upper_prev = bollinger(l1d[:-1], 20)[-1][1] if n >= 21 else None
+    out["pivot"] = None if pivot is None else round(pivot, 3)
+    out["dist_pivot"] = None if dist_pivot is None else round(dist_pivot, 2)
+
+    # ---- 5) 상태 분류
+    broke = bool(pivot and close > pivot) or bool(upper_prev and close > upper_prev)
+    if trend and tight and broke and vol_x is not None and vol_x >= VCP_BRK_VOL:
+        out["vcp_state"] = "breakout"
+    elif (trend and (tight or dry) and dist_pivot is not None
+          and -5.0 <= dist_pivot <= 1.0):
+        out["vcp_state"] = "setup"
+
+    # ---- 6) 점수 (0~100) = 정배열 25 + RS 25 + 52주 고점 근접 20 + 응축 20 + 거래량 10
+    tcount = sum(1 for c in (c1, c2, c3, c4, c5, c6) if c)
+    sc = 25.0 * tcount / 6.0
+    sc += 25.0 * (max(1, min(99, rs if rs is not None else 50))) / 99.0
+    sc += 20.0 * max(0.0, min(1.0, (100.0 + (pct_hi52 or -100.0)) / 20.0))
+    tight_pts = 0.0
+    if tight_ratio is not None:
+        tight_pts = max(tight_pts, 20.0 * max(0.0, min(1.0, (1.0 - tight_ratio) / 0.6)))
+    if rng_ratio is not None:
+        tight_pts = max(tight_pts, 20.0 * max(0.0, min(1.0, (1.0 - rng_ratio) / 0.7)))
+    sc += tight_pts
+    if dry:
+        sc += 6.0
+    if vol_x is not None:
+        sc += 4.0 * max(0.0, min(1.0, (vol_x - 1.0) / (VCP_BRK_VOL - 1.0)))
+    out["vcp_score"] = int(round(max(0.0, min(100.0, sc))))
+    return out
