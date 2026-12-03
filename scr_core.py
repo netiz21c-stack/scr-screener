@@ -648,6 +648,122 @@ def analyze(rows_1h, rows_1d, market, now=None):
         last_1d=datetime.fromtimestamp(int(l1d[-1]["t"]), KST).strftime("%Y-%m-%d"),
     )
 
+# ------------------------------------------------------------------ ⚡ 지수 선행 반등 (RS Lead)
+# 지수(미국 QQQ·SPY / 국장 KODEX200·코스피200)가 저점을 찍기 **전에** 종목이 먼저 바닥을 만들고,
+# 지수 저점 시점에 그 저점을 깨지 않은(Higher Low) 뒤 RS 라인(종목/지수)이 20·40일 고점을 돌파해
+# 유지되는 종목 = 지수가 반등하기 전에 먼저 돌아선 선행주.
+RS_LEAD_WIN = 40          # 지수 저점 탐색 구간(거래일)
+RS_LEAD_RSW = (20, 40)    # RS 라인 신고가 비교 창
+RS_LEAD_BRK_DAYS = 3      # 돌파 후 유지 확인 구간(최근 3일)
+RS_LEAD_MIN_DD = -2.0     # 지수 하락 파동 최소 낙폭(%)
+RS_LEAD_HL = 1.0          # 지수 저점 시점의 Higher Low 최소 상회(%)
+RS_LEAD_MIN_LEAD = 2      # 선행 저점 최소 거래일
+
+
+def _stock_index_align(l1d, bench_daily, tz):
+    """종목 확정 일봉에 지수 종가를 날짜로 정렬(지수 휴장일은 직전 값 유지)."""
+    bmap = {}
+    for x in bench_daily or []:
+        bmap[datetime.fromtimestamp(int(x["t"]), tz).date()] = x["c"]
+    bdates = sorted(bmap)
+    closes, bcl, bars = [], [], []
+    j, last = 0, None
+    for x in l1d or []:
+        d = datetime.fromtimestamp(int(x["t"]), tz).date()
+        while j < len(bdates) and bdates[j] <= d:
+            last = bmap[bdates[j]]
+            j += 1
+        if last is None:                       # 지수 데이터보다 이른 과거 봉
+            continue
+        closes.append(x["c"])
+        bcl.append(last)
+        bars.append(x)
+    return closes, bcl, bars
+
+
+def analyze_rs_lead(l1d, bench_daily, market="US", bench_symbol=None):
+    """⚡ 지수선행 판별 — 지수 확정 일봉과 종목 확정 일봉만 사용(미래정보 0%).
+
+    A) 선행 바닥: 최근 40거래일 지수 저점(하락 파동 ≥2%)보다 **2거래일 이상 먼저** 종목 저점,
+       지수 저점 시점에 종목이 자기 저점을 깨지 않은 Higher Low(+1% 이상) → 지수보다 먼저 바닥.
+    B) RS 신고가 선행: 지수가 아직 20일 고점을 회복하지 못한 상태에서 종목 RS 라인만 20·40일 신고가.
+    공통) RS 라인(종목 종가/지수 종가)이 20일(또는 40일) 고점을 최근 3일 내 돌파해 유지 + 종가가
+          20일선 위 + 20일선 상승. A·B 모두 만족해야 rs_lead=True.
+
+    반환: rs_lead(bool), rs_lead_days(int|None — 지수 저점 대비 선행 거래일, B는 0),
+          rs_line_brk(bool), rs_lead_w(20|40), rs_lead_note(근거 문구)
+    """
+    out = dict(rs_lead=False, rs_lead_days=None, rs_line_brk=False,
+               rs_lead_w=None, rs_lead_note=None)
+    if not l1d or not bench_daily or len(l1d) < 45 or len(bench_daily) < 30:
+        return out
+    tz = NY_TZ if market == "US" else KST
+    closes, bcl, bars = _stock_index_align(l1d, bench_daily, tz)
+    n = len(closes)
+    if n < 45:
+        return out
+    rs = [closes[i] / bcl[i] if bcl[i] else 0.0 for i in range(n)]
+
+    # 1) RS 라인 20일(또는 40일) 신고가 돌파 후 최근 3일 내 유지
+    wbrk = None
+    for w in RS_LEAD_RSW:
+        if n < w + RS_LEAD_BRK_DAYS + 2:
+            continue
+        if rs[-1] < max(rs[-w - 1:-1]):        # 오늘도 w일 고점 이상이어야 유지
+            continue
+        for k in range(1, RS_LEAD_BRK_DAYS + 1):
+            i = n - k
+            base = max(rs[i - w:i])
+            if base > 0 and rs[i] > base and min(rs[i:]) >= base:
+                wbrk = w
+                break
+        if wbrk:
+            break
+    if not wbrk:
+        return out
+    out["rs_line_brk"] = True
+    out["rs_lead_w"] = wbrk
+
+    # 2) 종가 > 20일선 그리고 20일선 상승
+    m20 = sma(closes, 20)
+    if m20[-1] is None or m20[-4] is None:
+        return out
+    if not (closes[-1] > m20[-1] and m20[-1] >= m20[-4]):
+        return out
+
+    label = (bench_symbol or ("QQQ" if market == "US" else "KODEX200")).lstrip("^")
+    win = min(RS_LEAD_WIN, n)
+    seg = bcl[-win:]
+    ilow = min(range(win), key=lambda i: seg[i])
+    pre = max(seg[:ilow + 1])
+    dd = (seg[ilow] / pre - 1) * 100 if pre else 0.0
+    sseg = closes[-win:]
+    idx_low_date = datetime.fromtimestamp(
+        int(bars[n - win + ilow]["t"]), tz).strftime("%m-%d")
+
+    # A) 지수 하락 파동 + 종목 선행 저점 + Higher Low
+    if dd <= RS_LEAD_MIN_DD and ilow >= RS_LEAD_MIN_LEAD:
+        slow = min(range(ilow + 1), key=lambda i: sseg[i])
+        lead = ilow - slow
+        low_px = sseg[slow]
+        hl_ok = (lead >= RS_LEAD_MIN_LEAD
+                 and sseg[ilow] >= low_px * (1.0 + RS_LEAD_HL / 100.0)
+                 and min(sseg[slow:]) >= low_px * 0.999)
+        if hl_ok:
+            out.update(rs_lead=True, rs_lead_days=int(lead),
+                       rs_lead_note="%s 저점 %s보다 %d일 선행 · RS %d일 돌파"
+                                    % (label, idx_low_date, lead, wbrk))
+            return out
+
+    # B) 지수가 20일 고점 미회복인데 종목 RS만 신고가 — 상대적 선행
+    base20 = max(bcl[-21:-1]) if n >= 22 else None
+    if base20 and bcl[-1] < base20 * 0.995:
+        out.update(rs_lead=True, rs_lead_days=0,
+                   rs_lead_note="%s 20일 고점 미회복 · RS %d일 신고가 선행" % (label, wbrk))
+        return out
+    return out
+
+
 # ------------------------------------------------------------------ VCP (Volatility Contraction Pattern)
 def bollinger(candles, n=20, k=2.0):
     """볼린저 밴드 → [(하단, 상단, BBW%)]. BBW = 4σ/중심 * 100 (폭 비교용)."""

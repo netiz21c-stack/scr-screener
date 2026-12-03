@@ -6,3 +6,4 @@ docs/data.json.tmp
 _t*.py
 _u*.py
 .github/workflows/
+*.zip

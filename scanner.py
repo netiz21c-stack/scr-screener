@@ -34,6 +34,7 @@ UNIVERSE = os.path.join(HERE, "universe.json")
 OUT_JSON = os.path.join(HERE, "docs", "data.json")
 OUT_HIST = os.path.join(HERE, "docs", "history.json")
 
+VERSION = "v1.2"          # v1.0 초기 → v1.1 VCP → v1.2 ⚡ 지수선행 반등
 CHUNK = 50
 P1H, P1D = "6mo", "5y"
 RETRIES = 2
@@ -42,6 +43,10 @@ HIST_DAYS = 90
 # 지수 대비 상대강도(RS) 벤치마크 — 미국 SPY·QQQ / 국장 코스피200
 BENCH_US = ["SPY", "QQQ"]
 BENCH_KR = ["^KS200", "069500.KS", "^KS11"]
+# ⚡ 지수선행 판별 벤치마크 — 시장당 하나로 고정(미국 QQQ · 국장 KODEX200=코스피200 추종 ETF)
+# ^KS200 은 야후 일봉 이력이 1봉만 내려와 쓸 수 없어 KODEX200(069500.KS)을 지수 대용으로 쓴다.
+LEAD_US = ["QQQ"]
+LEAD_KR = ["069500.KS"]
 RS_W = (0.4, 0.3, 0.3)          # 20일·60일·120일 가중치
 
 
@@ -296,23 +301,26 @@ def main():
 
     sectors = [(s["code"], s["en"], s["ko"]) for s in uni["sectors"]]
     t_all = time.time()
-    rows_by_market, meta_counts, missing, errors = {}, {}, {}, []
+    rows_by_market, meta_counts, missing, errors, lead_used = {}, {}, {}, [], {}
 
     # 벤치마크(지수) — RS 계산용
-    bench = {}
+    bench, bench_daily = {}, {}
     for market, syms, lst in (("US", BENCH_US, us), ("KR", BENCH_KR, kr)):
         if not lst:
             continue
         got = download(syms, "1d", P1D, market + " 지수", core.NY_TZ if market == "US" else core.KST)
         picked = None
+        daily_ok = []
         for s in syms:
             if got.get(s):
                 b = (core.drop_open_daily_us(got[s]) if market == "US"
                      else core.drop_open_daily_kr(got[s]))
                 if len(b) > 130:
-                    picked = (s, bench_returns(b))
-                    break
+                    daily_ok.append((s, b))
+                    if picked is None:
+                        picked = (s, bench_returns(b))
         bench[market] = picked
+        bench_daily[market] = daily_ok
         print("  [%s] 벤치마크 %s (1D %s)" % (market, picked[0] if picked else "없음",
                                              len(got.get(syms[0]) or [])), flush=True)
 
@@ -343,6 +351,28 @@ def main():
         # 지수 대비 상대강도
         bp = bench.get(market)
         apply_rs(rows, [bp[1]] if bp else [])
+        # ⚡ 지수선행 — 지수 확정 일봉 대비 선행 바닥·RS 라인 돌파
+        lead_list = []
+        order = LEAD_US if market == "US" else LEAD_KR
+        got_daily = dict(bench_daily.get(market) or [])
+        for sym in order:
+            if sym in got_daily:
+                lead_list.append((sym, got_daily[sym]))
+        lead_used[market] = [sym for sym, _b in lead_list]
+        for r in rows:
+            best = None
+            for sym, brows in lead_list:
+                try:
+                    cand = core.analyze_rs_lead(daily.get(r["s"]), brows, market, sym)
+                except Exception:  # noqa: BLE001
+                    continue
+                if not cand.get("rs_lead"):
+                    continue
+                if best is None:            # 우선순위(미국 QQQ → SPY / 국장 KODEX200 → 코스피200) 먼저 성립한 지수 채택
+                    best = dict(cand, rs_lead_idx=sym)
+                    break
+            r.update(best or dict(rs_lead=False, rs_lead_days=None, rs_line_brk=False,
+                                  rs_lead_w=None, rs_lead_note=None, rs_lead_idx=None))
         # VCP — 일봉 + RS 백분위로 판정(SCR 행에 필드 추가)
         for r in rows:
             r.update(core.analyze_vcp(daily.get(r["s"]), r.get("rs")))
@@ -415,6 +445,11 @@ def main():
         vcp_brk=count(lambda r: r.get("vcp_state") == "breakout"),
         vcp_set=count(lambda r: r.get("vcp_state") == "setup"),
         vcp_trend=count(lambda r: r.get("vcp_trend")),
+        rs_lead=count(lambda r: r.get("rs_lead")),
+        rs_lead_us=count(lambda r: r.get("rs_lead") and r["m"] == "US"),
+        rs_lead_kr=count(lambda r: r.get("rs_lead") and r["m"] == "KR"),
+        rs_lead_a=count(lambda r: r.get("rs_lead") and (r.get("rs_lead_days") or 0) > 0),
+        rs_lead_b=count(lambda r: r.get("rs_lead") and not (r.get("rs_lead_days") or 0)),
         us_total=meta_counts.get("US", {}).get("total", 0),
         kr_total=meta_counts.get("KR", {}).get("total", 0),
         us_ok=meta_counts.get("US", {}).get("ok", 0),
@@ -422,12 +457,14 @@ def main():
     )
     payload = dict(
         meta=dict(
+            version=VERSION,
             generated_utc=now.astimezone(core.ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"),
             generated_kst=now.strftime("%Y-%m-%d %H:%M KST"),
             elapsed_s=round(time.time() - t_all, 1),
             summary=summary,
             missing=missing,
             bench={m: (bench[m][0] if bench.get(m) else None) for m in bench},
+            rs_lead_bench=lead_used,
             sectors=[dict(code=c, en=en, ko=ko) for c, en, ko in sectors],
             rotation=rotation,
             history_days=len(days),
@@ -440,6 +477,7 @@ def main():
                 vcp_brk="🚀 VCP 돌파 = 정배열 + 변동성 응축(최근 10일 BBW/직전 50일 BBW <= 0.80 또는 최근 10일 가격폭/직전 50일 평균 10일 폭 <= 0.65) + 직전 20일 피벗 고점(또는 볼린저 상단) 돌파 + 당일 거래량 >= 1.4x(50일 평균)",
                 vcp_set="🎯 VCP 대기 = 정배열 + 응축/거래량 마름(직전 10일 평균 <= 0.90x 50일 평균) + 피벗 고점 -5% 이내 근접",
                 vcp_score="VCP 점수 = 정배열 25 + RS 25 + 52주 고점 근접 20 + 응축도 20 + 거래량(마름·확장) 10",
+                rs_lead="⚡ 지수선행 = 지수 저점보다 2거래일 이상 먼저 저점(선행 바닥) + 지수 저점 시점에 자기 저점을 깨지 않은 Higher Low(+1%) 또는 지수 20일 고점 미회복 속 RS 라인 단독 신고가 + RS 라인(종목/지수) 20·40일 고점을 최근 3일 내 돌파해 유지 + 종가 > 20일선 위 + 20일선 상승 (지수: 미국 QQQ · 국장 KODEX200 069500.KS)",
                 us="미국 정규장 확정봉(09:30~16:00 ET) 기준 4H Bar1 09:30~13:30 / Bar2 13:30~16:00",
                 kr="국장 정규장 확정봉(09:00~15:30 KST) 기준 4H Bar1 09:00~12:00 / Bar2 12:00~15:30",
                 rs="RS = 20·60·120거래일 지수 대비 초과수익률 가중합(0.4·0.3·0.3)의 시장 내 백분위(1~99). 미국 SPY·QQQ 평균, 국장 코스피200",
@@ -462,6 +500,9 @@ def main():
              summary["top"], summary["z2"], summary["short3"], summary["rs80"]))
     print("VCP · 🚀 돌파 %d · 🎯 대기 %d · 정배열 %d"
           % (summary["vcp_brk"], summary["vcp_set"], summary["vcp_trend"]))
+    print("⚡ 지수선행 %d (US %d / KR %d · 선행 바닥 %d · RS 신고가 선행 %d)"
+          % (summary["rs_lead"], summary["rs_lead_us"], summary["rs_lead_kr"],
+             summary["rs_lead_a"], summary["rs_lead_b"]))
     for m in ("US", "KR"):
         if m in rotation:
             r = rotation[m]
