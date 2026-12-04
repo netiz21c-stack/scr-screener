@@ -73,6 +73,8 @@
   .chip{flex:0 0 auto;background:var(--chip-bg);border:1px solid var(--border);color:var(--text);
     border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;}
   .chip.on{background:var(--text);color:var(--bg);border-color:var(--text);}
+  .chip.entry{border-style:dashed;border-color:var(--trend);color:var(--trend);}
+  .chip.entry.on{background:var(--trend);border-style:solid;border-color:var(--trend);color:var(--bg);}
   .sortrow{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:700;}
   .sortrow select{margin-left:auto;background:var(--field-bg);color:var(--text);border:1px solid var(--border);
     border-radius:9px;padding:6px 8px;font-family:inherit;font-size:11.5px;font-weight:700;}
@@ -176,7 +178,7 @@
   <div class="wrap">
     <div class="hdr">
       <div>
-        <h1>🔍 SCR 스크리너<span class="ver" id="verBadge">v1.2</span></h1>
+        <h1>🔍 SCR 스크리너<span class="ver" id="verBadge">v1.3</span></h1>
         <div class="sub" id="sub">미국 · 국장 전 종목 스캔</div>
       </div>
       <button class="theme-btn" id="themeBtn" type="button">☀️ 베이지</button>
@@ -278,17 +280,19 @@
 (function(){
   var DATA = null, HIST = null;
   var view = "stocks", market = "ALL", filter = "ALL", sortKey = "score", q = "";
+  var entryOnly = false;   // 🏹 초입만 — 다른 칩과 독립적으로 ON/OFF
   var rmarket = "US", tf = "d";
   var mode = "scr";
   var CHIPS = {
     scr: [["ALL","전체"],["H4","🔥 4H 3/3"],["TOP","👑 최상급"],["Z2","🎯 SQZ Z2"],
           ["RS","💪 RS 강세(80+)"],["COOL","✅ 비과열"],["SHORT","🔻 3/3 숏"]],
-    vcp: [["ALL","전체"],["BRK","🚀 VCP 돌파"],["SET","🎯 돌파 대기"],
-          ["LEAD","⚡ 지수선행"],["RS","💪 RS 80+"],["TREND","🧱 정배열"],["TIGHT","🧊 변동성 응축"]]
+    vcp: [["ALL","전체"],["ENTRY","🏹 초입만 (피벗±3% · +5%↓)"],["BRK","🚀 VCP 돌파"],
+          ["SET","🎯 돌파 대기"],["LEAD","⚡ 지수선행"],["RS","💪 RS 80+"],["TREND","🧱 정배열"],
+          ["TIGHT","🧊 변동성 응축"]]
   };
   var SORTS = {
     scr: [["score","종합 점수"],["b4","4H SCR"],["rs","RS 순"],["chg","등락률"],["rsi","RSI"]],
-    vcp: [["vscore","VCP 점수"],["rs","RS 순"],["hi52","52주 고점 근접"],
+    vcp: [["vscore","VCP 점수"],["entry","🏹 초입 근접순"],["rs","RS 순"],["hi52","52주 고점 근접"],
           ["volx","거래량 배수"],["chg","등락률"]]
   };
   var $ = function(id){ return document.getElementById(id); };
@@ -430,8 +434,20 @@
     '</div>';
   }
 
+  /* 🏹 초입 = 피벗 -3%~+3% 이내(아직 안 날아간 자리) + 당일 등락률 +5% 미만 */
+  function entryOk(r){
+    return r.dist_pivot != null && r.dist_pivot >= -3 && r.dist_pivot <= 3 &&
+           r.chg != null && r.chg < 5;
+  }
+  function textOk(r){
+    if (!q) return true;
+    var hay = (r.s + " " + r.n + " " + (r.nk||"") + " " + (r.sec_en||"") + " " + (r.sec_ko||"")).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
   function passes(r){
     if (market !== "ALL" && r.m !== market) return false;
+    if (mode === "vcp" && entryOnly && !entryOk(r)) return false;
     if (mode === "vcp") {
       if (filter === "BRK" && r.vcp_state !== "breakout") return false;
       if (filter === "SET" && r.vcp_state !== "setup") return false;
@@ -447,15 +463,16 @@
       if (filter === "SHORT" && !(r.s4 >= 3)) return false;
       if (filter === "RS" && !(r.rs != null && r.rs >= 80)) return false;
     }
-    if (q) {
-      var hay = (r.s + " " + r.n + " " + (r.nk||"") + " " + (r.sec_en||"") + " " + (r.sec_ko||"")).toLowerCase();
-      if (hay.indexOf(q) < 0) return false;
-    }
-    return true;
+    return textOk(r);
   }
 
   function cmp(a, b){
     if (mode === "vcp") {
+      if (sortKey === "entry") {
+        var ea = (entryOk(a) ? Math.abs(a.dist_pivot) : 9000);
+        var eb = (entryOk(b) ? Math.abs(b.dist_pivot) : 9000);
+        return (ea - eb) || ((b.vcp_score||0) - (a.vcp_score||0));
+      }
       if (sortKey === "rs") return ((b.rs == null ? -1 : b.rs) - (a.rs == null ? -1 : a.rs)) || ((b.vcp_score||0) - (a.vcp_score||0));
       if (sortKey === "hi52") return ((b.pct_hi52 == null ? -999 : b.pct_hi52) - (a.pct_hi52 == null ? -999 : a.pct_hi52));
       if (sortKey === "volx") return ((b.vol_x == null ? -1 : b.vol_x) - (a.vol_x == null ? -1 : a.vol_x));
@@ -472,8 +489,15 @@
   function renderStocks(){
     if (!DATA) return;
     var rows = DATA.rows.filter(passes).sort(cmp);
-    $("count").textContent = "표시 중 " + rows.length.toLocaleString("ko-KR") + " / " +
+    var cnt = "표시 중 " + rows.length.toLocaleString("ko-KR") + " / " +
       DATA.rows.length.toLocaleString("ko-KR") + "종목";
+    if (mode === "vcp" && entryOnly) {
+      var pool = DATA.rows.filter(function(r){
+        return (market === "ALL" || r.m === market) && textOk(r) && entryOk(r);
+      }).length;
+      cnt = "🏹 초입 후보 " + pool.toLocaleString("ko-KR") + " · " + cnt;
+    }
+    $("count").textContent = cnt;
     var html = rows.map(mode === "vcp" ? vcpRowHTML : rowHTML).join("");
     $("list").innerHTML = rows.length ? html
       : '<div class="empty">조건에 맞는 종목이 없습니다.<br>필터나 검색어를 바꿔 보세요.</div>';
@@ -481,14 +505,15 @@
 
   function setMode(m){
     mode = m;
-    filter = "ALL"; sortKey = (m === "vcp" ? "vscore" : "score");
+    filter = "ALL"; entryOnly = false; sortKey = (m === "vcp" ? "vscore" : "score");
     [].forEach.call($("modes").querySelectorAll(".mode"), function(x){
       x.classList.toggle("on", x.dataset.mode === m);
     });
     $("sumScr").classList.toggle("hide", m !== "scr");
     $("sumVcp").classList.toggle("hide", m !== "vcp");
     $("chips").innerHTML = CHIPS[m].map(function(c, i){
-      return '<button class="chip' + (i === 0 ? " on" : "") + '" data-f="' + c[0] + '" type="button">' + c[1] + '</button>';
+      return '<button class="chip' + (c[0] === "ENTRY" ? " entry" : "") + (i === 0 ? " on" : "") +
+        '" data-f="' + c[0] + '" type="button">' + c[1] + '</button>';
     }).join("");
     $("sort").innerHTML = SORTS[m].map(function(s){
       return '<option value="' + s[0] + '">' + s[1] + '</option>';
@@ -635,8 +660,9 @@
       '<b>VCP 대기</b> — ' + esc(r.vcp_set || "") + '<br>' +
       '<b>VCP 점수</b> — ' + esc(r.vcp_score || "") + '<br>' +
       '<b>⚡ 지수선행</b> — ' + esc(r.rs_lead || "") + '<br>' +
+      '<b>🏹 초입만</b> — ' + esc(r.vcp_entry || "피벗 거리 -3%~+3% 이내이면서 당일 등락률 +5% 미만인 종목만 표시 (이미 급등해 날아간 종목 제외). 다른 칩과 함께 켜거나 단독으로 켤 수 있습니다.") + '<br>' +
       '<b>🧊 BBW 응축</b> — 최근 10일 BBW(20) / 직전 50일 BBW <= 0.80이면 타이트 베이스(≤0.80). 📉 폭 축소 = 최근 10일 가격폭 / 직전 50일 평균 10일 폭 <= 0.65. 🌵 거래량 마름 = 직전 10일 평균 거래량 <= 0.90x 50일 평균.';
-    $("foot").innerHTML = "SCR 스크리너 " + esc(m.version || "v1.2") + " · 데이터: Yahoo Finance · 마지막 스캔 " +
+    $("foot").innerHTML = "SCR 스크리너 " + esc(m.version || "v1.3") + " · 데이터: Yahoo Finance · 마지막 스캔 " +
       esc(m.generated_kst) + " · GitHub Actions 자동 스캔 (KST 07:00 · 16:00)";
     document.title = "SCR 스크리너 · " + s.items + "종목 · " + m.generated_kst;
   }
@@ -677,7 +703,16 @@
   });
   $("chips").addEventListener("click", function(e){
     var b = e.target.closest(".chip"); if (!b) return;
-    [].forEach.call(this.querySelectorAll(".chip"), function(x){ x.classList.remove("on"); });
+    if (b.dataset.f === "ENTRY") {
+      // 🏹 초입만 — 독립 토글: 다른 칩 선택을 지우지 않고 조합
+      entryOnly = !entryOnly;
+      b.classList.toggle("on", entryOnly);
+      renderStocks();
+      return;
+    }
+    [].forEach.call(this.querySelectorAll(".chip"), function(x){
+      if (x.dataset.f !== "ENTRY") x.classList.remove("on");
+    });
     b.classList.add("on"); filter = b.dataset.f; renderStocks();
   });
   var tmr = null;
