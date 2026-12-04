@@ -152,6 +152,15 @@
   .tf.vset{background:transparent;border-color:var(--accent);color:var(--accent);}
   .tf.vscore{background:transparent;border-color:var(--trend);color:var(--trend);}
   .tf.vdry{background:transparent;border-color:var(--border);color:var(--muted);}
+  .tf.lead{background:transparent;border-color:var(--special);color:var(--special);font-weight:800;}
+  .leadnote{color:var(--special);font-weight:800;}
+  .ver{display:inline-block;margin-left:6px;vertical-align:2px;font-size:9.5px;font-weight:800;
+    letter-spacing:.3px;color:var(--special);border:1px solid var(--special);border-radius:999px;padding:1px 6px;}
+  #sumVcp{grid-template-columns:repeat(5,1fr);}
+  #sumVcp .stat{padding:8px 3px;}
+  #sumVcp .stat b{font-size:17px;}
+  #sumVcp .stat span{font-size:9.5px;letter-spacing:-0.3px;}
+  .stat.vlead b{color:var(--special);}
   .stat.vbrk b{color:var(--trend);}
   .stat.vset b{color:var(--accent);}
   .stat.vtr b{color:var(--text);}
@@ -167,7 +176,7 @@
   <div class="wrap">
     <div class="hdr">
       <div>
-        <h1>🔍 SCR 스크리너</h1>
+        <h1>🔍 SCR 스크리너<span class="ver" id="verBadge">v1.2</span></h1>
         <div class="sub" id="sub">미국 · 국장 전 종목 스캔</div>
       </div>
       <button class="theme-btn" id="themeBtn" type="button">☀️ 베이지</button>
@@ -197,6 +206,7 @@
       <div class="stat vbrk"><b id="sBrk">–</b><span>🚀 VCP 돌파</span></div>
       <div class="stat vset"><b id="sSet">–</b><span>🎯 돌파 대기</span></div>
       <div class="stat vtr"><b id="sTrend">–</b><span>🧱 정배열</span></div>
+      <div class="stat vlead"><b id="sLead">–</b><span>⚡ 지수선행</span></div>
       <div class="stat"><b id="sRs80">–</b><span>💪 RS 80+</span></div>
     </div>
     <div class="metaline" id="metaline"></div>
@@ -274,7 +284,7 @@
     scr: [["ALL","전체"],["H4","🔥 4H 3/3"],["TOP","👑 최상급"],["Z2","🎯 SQZ Z2"],
           ["RS","💪 RS 강세(80+)"],["COOL","✅ 비과열"],["SHORT","🔻 3/3 숏"]],
     vcp: [["ALL","전체"],["BRK","🚀 VCP 돌파"],["SET","🎯 돌파 대기"],
-          ["RS","💪 RS 80+"],["TREND","🧱 정배열"],["TIGHT","🧊 변동성 응축"]]
+          ["LEAD","⚡ 지수선행"],["RS","💪 RS 80+"],["TREND","🧱 정배열"],["TIGHT","🧊 변동성 응축"]]
   };
   var SORTS = {
     scr: [["score","종합 점수"],["b4","4H SCR"],["rs","RS 순"],["chg","등락률"],["rsi","RSI"]],
@@ -377,6 +387,11 @@
     if (r.vcp_trend) return '<span class="tf vdry">🧱 정배열</span>';
     return '<span class="tf vdry">–</span>';
   }
+  function leadBadge(r){
+    if (!r.rs_lead) return "";
+    var note = r.rs_lead_note || (r.rs_lead_days ? ("지수 저점보다 " + r.rs_lead_days + "일 선행") : "RS 신고가 선행");
+    return '<span class="tf lead" title="' + esc(note) + '">⚡ 지수선행</span>';
+  }
   function vcpRowHTML(r){
     var ko = r.nk || r.n;
     var flag = r.m === "KR" ? "🇰🇷 " : "🇺🇸 ";
@@ -394,6 +409,7 @@
       '</div>' +
       '<div class="r2">' +
         vcpBadge(r) +
+        leadBadge(r) +
         '<span class="tf vscore">VCP ' + (r.vcp_score == null ? "–" : r.vcp_score) + '</span>' +
         (r.vcp_state === "breakout" && r.dist_pivot != null && r.dist_pivot > 5
           ? '<span class="tf hot">⚠️ 피벗 +' + r.dist_pivot.toFixed(1) + '% 추격주의</span>' : '') +
@@ -408,6 +424,7 @@
         '<span>피벗 ' + pct(r.dist_pivot) + '</span>' +
         '<span>응축 ' + rfmt(r.tight_ratio) + '</span>' +
         '<span>4H ' + r.b4 + '/3</span>' +
+        (r.rs_lead ? '<span class="leadnote">⚡ ' + esc(r.rs_lead_note || "RS 신고가 선행") + '</span>' : '') +
         '<span class="links">' + lk + '</span>' +
       '</div>' +
     '</div>';
@@ -419,6 +436,7 @@
       if (filter === "BRK" && r.vcp_state !== "breakout") return false;
       if (filter === "SET" && r.vcp_state !== "setup") return false;
       if (filter === "TREND" && !r.vcp_trend) return false;
+      if (filter === "LEAD" && !r.rs_lead) return false;
       if (filter === "TIGHT" && !r.vcp_tight) return false;
       if (filter === "RS" && !(r.rs != null && r.rs >= 80)) return false;
     } else {
@@ -576,8 +594,10 @@
     $("sSet").textContent = (s.vcp_set == null ? "–" : s.vcp_set);
     $("sTrend").textContent = (s.vcp_trend == null ? "–" : s.vcp_trend);
     $("sRs80").textContent = (s.rs80 == null ? "–" : s.rs80);
+    $("sLead").textContent = (s.rs_lead == null ? "–" : s.rs_lead);
+    if (m.version) $("verBadge").textContent = m.version;
     $("sub").textContent = mode === "vcp"
-      ? "추세 돌파 VCP · 정배열 + 응축 + 피벗 돌파"
+      ? "추세 돌파 VCP · 정배열 + 응축 + 피벗 돌파 · ⚡ 지수선행"
       : "미국 " + s.us + " + 국장 " + s.kr + " = " + s.items + "종목";
     var miss = 0;
     try { miss = (m.missing.US || []).length + (m.missing.KR || []).length; } catch(e){}
@@ -587,7 +607,8 @@
       ? '<span>🕒 <b>' + esc(m.generated_kst) + '</b></span><span class="dot"></span>' +
         '<span>🚀 돌파 <b>' + (s.vcp_brk == null ? "–" : s.vcp_brk) + '</b></span><span class="dot"></span>' +
         '<span>🎯 대기 <b>' + (s.vcp_set == null ? "–" : s.vcp_set) + '</b></span><span class="dot"></span>' +
-        '<span>🧱 정배열 <b>' + (s.vcp_trend == null ? "–" : s.vcp_trend) + '</b></span>'
+        '<span>🧱 정배열 <b>' + (s.vcp_trend == null ? "–" : s.vcp_trend) + '</b></span><span class="dot"></span>' +
+        '<span>⚡ 지수선행 <b>' + (s.rs_lead == null ? "–" : s.rs_lead) + '</b></span>'
       : '<span>🕒 <b>' + esc(m.generated_kst) + '</b></span><span class="dot"></span>' +
         '<span>✅ 비과열 <b>' + s.cool + '</b></span><span class="dot"></span>' +
         '<span>💪 RS80+ <b>' + (s.rs80 == null ? "–" : s.rs80) + '</b></span><span class="dot"></span>' +
@@ -613,8 +634,9 @@
       '<b>VCP 돌파</b> — ' + esc(r.vcp_brk || "") + '<br>' +
       '<b>VCP 대기</b> — ' + esc(r.vcp_set || "") + '<br>' +
       '<b>VCP 점수</b> — ' + esc(r.vcp_score || "") + '<br>' +
+      '<b>⚡ 지수선행</b> — ' + esc(r.rs_lead || "") + '<br>' +
       '<b>🧊 BBW 응축</b> — 최근 10일 BBW(20) / 직전 50일 BBW <= 0.80이면 타이트 베이스(≤0.80). 📉 폭 축소 = 최근 10일 가격폭 / 직전 50일 평균 10일 폭 <= 0.65. 🌵 거래량 마름 = 직전 10일 평균 거래량 <= 0.90x 50일 평균.';
-    $("foot").innerHTML = "SCR 스크리너 · 데이터: Yahoo Finance · 마지막 스캔 " +
+    $("foot").innerHTML = "SCR 스크리너 " + esc(m.version || "v1.2") + " · 데이터: Yahoo Finance · 마지막 스캔 " +
       esc(m.generated_kst) + " · GitHub Actions 자동 스캔 (KST 07:00 · 16:00)";
     document.title = "SCR 스크리너 · " + s.items + "종목 · " + m.generated_kst;
   }
