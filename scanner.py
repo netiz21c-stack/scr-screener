@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import json
+import math
 import os
 import sys
 import time
@@ -34,7 +35,7 @@ UNIVERSE = os.path.join(HERE, "universe.json")
 OUT_JSON = os.path.join(HERE, "docs", "data.json")
 OUT_HIST = os.path.join(HERE, "docs", "history.json")
 
-VERSION = "v1.3"          # v1.0 초기 → v1.1 VCP → v1.2 ⚡ 지수선행 → v1.3 🏹 초입만(급등 제외)
+VERSION = "v1.4"          # v1.0 초기 → v1.1 VCP → v1.2 ⚡ 지수선행 → v1.3 🏹 초입만 → v1.4 🛡 포착비율(참고)
 CHUNK = 50
 P1H, P1D = "6mo", "5y"
 RETRIES = 2
@@ -210,6 +211,97 @@ def apply_rs(rows, bench_list):
         r["rs"] = int(round(1 + 98.0 * (i - 1) / max(n - 1, 1)))
 
 
+# ------------------------------------------------------------------ 63일 포착비율(참고 표시 전용)
+# 🛡 2026-12-16 — 「덜 빠지고 세게 오르는 종목」 지시서의 지표 ①. 스크리너 판정·점수·순위에는 들어가지 않고
+#   "포착비율 상위" 정렬과 종목 행 표시(🛡 배지 · 포착 숫자)에만 쓰는 참고값이다.
+#   계산: 지수 상승일 종목 기하평균 수익률 ÷ 지수 기하평균(상승 포착), 하락일 같은 방식(하락 포착),
+#         포착비율 = 상승 포착 ÷ 하락 포착. 상승일·하락일 각각 20일 미만이면 None(–).
+#   벤치마크: 미국 SPY · 국장 ^KS11(없으면 069500.KS) — 시장이 다른 종목과는 비교하지 않는다.
+CAP_WIN = 63
+CAP_MIN_DAYS = 20
+CAP_MIN_CORR = 0.3
+
+
+def _daily_map(rows, tz):
+    """확정 일봉 → {YYYY-MM-DD: 종가} (같은 날이면 마지막 값)."""
+    out = {}
+    for r in rows or []:
+        try:
+            d = datetime.fromtimestamp(r["t"], tz).strftime("%Y-%m-%d")
+        except Exception:
+            continue
+        out[d] = r["c"]
+    return out
+
+
+def capture63(stock_rows, bench_rows, market, window=CAP_WIN, min_days=CAP_MIN_DAYS):
+    """63거래일 상승·하락 포착 + 포착비율 + 베타·상관. 부족하면 None."""
+    if not stock_rows or not bench_rows:
+        return None
+    tz = core.NY_TZ if market == "US" else core.KST
+    sm = _daily_map(stock_rows, tz)
+    bm = _daily_map(bench_rows, tz)
+    dates = sorted(set(sm) & set(bm))
+    if len(dates) < window + 1:
+        return None
+    dates = dates[-(window + 1):]
+    sr = [sm[dates[i]] / sm[dates[i - 1]] - 1.0 for i in range(1, len(dates))]
+    ir = [bm[dates[i]] / bm[dates[i - 1]] - 1.0 for i in range(1, len(dates))]
+    up = [(s, i) for s, i in zip(sr, ir) if i > 0]
+    dn = [(s, i) for s, i in zip(sr, ir) if i < 0]
+    if len(up) < min_days or len(dn) < min_days:
+        return None
+
+    def gmean(pairs, k):
+        vals = [math.log1p(p[k]) for p in pairs]
+        return math.expm1(sum(vals) / len(vals))
+
+    giu = gmean(up, 1)
+    gid = gmean(dn, 1)
+    if giu <= 0 or gid >= 0:
+        return None
+    up_cap = gmean(up, 0) / giu * 100.0
+    dn_cap = gmean(dn, 0) / gid * 100.0
+    if dn_cap == 0:
+        return None
+    ms = sum(sr) / len(sr)
+    mi = sum(ir) / len(ir)
+    cov = sum((a - ms) * (b - mi) for a, b in zip(sr, ir)) / len(sr)
+    vis = sum((a - ms) ** 2 for a in sr) / len(sr)
+    vii = sum((b - mi) ** 2 for b in ir) / len(ir)
+    if vis <= 0 or vii <= 0:
+        return None
+    corr = cov / math.sqrt(vis * vii)
+    beta = cov / vii
+    return dict(up=round(up_cap, 1), dn=round(dn_cap, 1),
+                ratio=round(up_cap / dn_cap, 2), beta=round(beta, 2),
+                corr=round(corr, 2), n_up=len(up), n_dn=len(dn))
+
+
+def apply_capture(rows, daily, cap_bench, market):
+    """행에 63일 포착비율을 붙이고, 시장 안에서 상위 20%·🛡 판정·상관 필터를 매긴다(표시 전용)."""
+    vals = []
+    for r in rows:
+        c = capture63(daily.get(r["s"]), cap_bench, market) if cap_bench else None
+        r["cap"] = c
+        if c and c["corr"] >= CAP_MIN_CORR:
+            vals.append(c["ratio"])
+        elif c:
+            c["low"] = True          # 상관 < 0.3 — 지수와 따로 노는 종목(순위 제외)
+    vals.sort()
+    n = len(vals)
+    if not n:
+        return
+    for r in rows:
+        c = r.get("cap")
+        if not c or c.get("low"):
+            continue
+        i = bisect.bisect_right(vals, c["ratio"])
+        pct = 100.0 * (i - 1) / max(n - 1, 1)
+        c["pct"] = round(pct, 1)
+        c["shield"] = bool(pct >= 80.0 and c["dn"] < 100 and c["up"] > 100)
+
+
 # ------------------------------------------------------------------ 행 만들기
 def make_row(item, res, market):
     """analyze() 결과 → data.json 행(dict)."""
@@ -302,6 +394,7 @@ def main():
     sectors = [(s["code"], s["en"], s["ko"]) for s in uni["sectors"]]
     t_all = time.time()
     rows_by_market, meta_counts, missing, errors, lead_used = {}, {}, {}, [], {}
+    cap_used = {}
 
     # 벤치마크(지수) — RS 계산용
     bench, bench_daily = {}, {}
@@ -373,6 +466,14 @@ def main():
                     break
             r.update(best or dict(rs_lead=False, rs_lead_days=None, rs_line_brk=False,
                                   rs_lead_w=None, rs_lead_note=None, rs_lead_idx=None))
+        # 🛡 63일 포착비율(참고 표시 전용) — 미국 SPY · 국장 ^KS11(없으면 069500.KS) 기준 · 판정·점수 무변경
+        cap_bench, cap_bench_sym = None, None
+        for sym in (("SPY", "QQQ") if market == "US" else ("^KS11", "069500.KS")):
+            if sym in got_daily:
+                cap_bench, cap_bench_sym = got_daily[sym], sym
+                break
+        apply_capture(rows, daily, cap_bench, market)
+        cap_used[market] = cap_bench_sym
         # VCP — 일봉 + RS 백분위로 판정(SCR 행에 필드 추가)
         for r in rows:
             r.update(core.analyze_vcp(daily.get(r["s"]), r.get("rs")))
@@ -450,6 +551,8 @@ def main():
         rs_lead_kr=count(lambda r: r.get("rs_lead") and r["m"] == "KR"),
         rs_lead_a=count(lambda r: r.get("rs_lead") and (r.get("rs_lead_days") or 0) > 0),
         rs_lead_b=count(lambda r: r.get("rs_lead") and not (r.get("rs_lead_days") or 0)),
+        cap_n=count(lambda r: r.get("cap") is not None),
+        cap_shield=count(lambda r: (r.get("cap") or {}).get("shield")),
         us_total=meta_counts.get("US", {}).get("total", 0),
         kr_total=meta_counts.get("KR", {}).get("total", 0),
         us_ok=meta_counts.get("US", {}).get("ok", 0),
@@ -465,6 +568,7 @@ def main():
             missing=missing,
             bench={m: (bench[m][0] if bench.get(m) else None) for m in bench},
             rs_lead_bench=lead_used,
+            capture_bench=cap_used,
             sectors=[dict(code=c, en=en, ko=ko) for c, en, ko in sectors],
             rotation=rotation,
             history_days=len(days),
@@ -478,6 +582,7 @@ def main():
                 vcp_set="🎯 VCP 대기 = 정배열 + 응축/거래량 마름(직전 10일 평균 <= 0.90x 50일 평균) + 피벗 고점 -5% 이내 근접",
                 vcp_score="VCP 점수 = 정배열 25 + RS 25 + 52주 고점 근접 20 + 응축도 20 + 거래량(마름·확장) 10",
                 rs_lead="⚡ 지수선행 = 지수 저점보다 2거래일 이상 먼저 저점(선행 바닥) + 지수 저점 시점에 자기 저점을 깨지 않은 Higher Low(+1%) 또는 지수 20일 고점 미회복 속 RS 라인 단독 신고가 + RS 라인(종목/지수) 20·40일 고점을 최근 3일 내 돌파해 유지 + 종가 > 20일선 위 + 20일선 상승 (지수: 미국 QQQ · 국장 KODEX200 069500.KS)",
+                capture="🛡 포착비율(63일 · 검증 전 참고) = 지수 상승일 종목 기하평균 수익률 ÷ 지수 기하평균(상승 포착)과 하락일 같은 방식(하락 포착)의 비율. 상승일·하락일 각 20일 미만이면 –. 상관 < 0.3이면 ⚠ 지수 무관으로 순위 제외. 🛡 덜빠짐·세게오름 = 시장 안 포착비율 상위 20% + 하락 포착 < 100 + 상승 포착 > 100 (벤치마크: 미국 SPY · 국장 코스피). 스크리너 판정·점수·공식 순위에는 들어가지 않는 표시 전용 참고값이며, 2기간(2012~21 / 2022~) 검증에서 한국(코스피)만 채택 기준을 통과했습니다(미국은 미통과 — 신호로 쓰지 않습니다).",
                 vcp_entry="🏹 초입만 = 피벗 거리 -3% ~ +3% 이내(아직 피벗을 크게 넘지 않은 초입) + 당일 등락률 +5% 미만(이미 급등하지 않은 종목). 화면 필터(다른 칩과 조합 가능)·정렬 전용이며 SCR 산식·판정에는 영향 없음",
                 us="미국 정규장 확정봉(09:30~16:00 ET) 기준 4H Bar1 09:30~13:30 / Bar2 13:30~16:00",
                 kr="국장 정규장 확정봉(09:00~15:30 KST) 기준 4H Bar1 09:00~12:00 / Bar2 12:00~15:30",
