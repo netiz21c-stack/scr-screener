@@ -143,6 +143,18 @@
   footer{text-align:center;font-size:10px;color:var(--muted);margin:14px 0 0;font-weight:600;line-height:1.6;}
   .banner{background:var(--mid-bg);color:var(--mid-fg);border-radius:10px;padding:8px 10px;font-size:11px;
     font-weight:700;margin-bottom:8px;display:none;}
+  /* 2026-12-27 — 716종 원본 기준 순위·미검증 안내·스캔 오래됨 */
+  .rankline{font-size:10.5px;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.1px;}
+  .rankline b{font-weight:800;}
+  .tiesyms{font-size:9.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;}
+  .scoreline{display:inline-flex;align-items:baseline;gap:4px;flex-wrap:wrap;}
+  .unv{font-size:9px;color:var(--muted);font-weight:600;letter-spacing:-0.1px;white-space:nowrap;}
+  .stalebadge{display:inline-flex;align-items:center;gap:3px;background:var(--bad-bg);color:var(--bad-fg);
+    border:1px solid var(--bad-fg);border-radius:999px;padding:2px 7px;font-size:10px;font-weight:800;white-space:nowrap;}
+  .stale-mini{color:var(--bad-fg);font-weight:800;}
+  .stalebanner{display:none;background:var(--bad-bg);color:var(--bad-fg);border:1px solid var(--bad-fg);border-radius:10px;
+    padding:8px 10px;font-size:11.5px;font-weight:700;margin:0 0 8px;line-height:1.45;}
+  .stalebanner.on{display:block;}
   /* SCR / VCP 모드 전환 */
   .modes{display:flex;gap:6px;margin:2px 0 9px;}
   .mode{flex:1;background:var(--chip-bg);border:1px solid var(--border);border-radius:12px;padding:7px 4px 6px;
@@ -191,6 +203,7 @@
     <button class="view on" data-v="stocks" type="button">📋 종목</button>
     <button class="view" data-v="rotation" type="button">🧭 섹터 로테이션</button>
   </div>
+  <div class="stalebanner" id="staleBanner" role="status"></div>
 
   <!-- ================= 종목 ================= -->
   <section id="viewStocks">
@@ -298,6 +311,82 @@
   };
   var $ = function(id){ return document.getElementById(id); };
 
+  /* ── 2026-12-27 — 716종 원본 기준 순위 맵(필터·검색·정렬과 무관) + 스캔 오래됨 판정 ── */
+  var STALE_HOURS = 24;
+  var RANKMAP = null;      // sym → {allRank, allTotal, tieLo, tieHi, tieCount, tieSyms, mkt, mktRank, mktTotal, mktTieLo, mktTieHi, mktTieCount}
+  var SCAN_META = null;    // {generatedKst, generatedUtc, latestLd}
+  var STALE_STATE = {stale:false, ageH:null, reason:""};
+
+  function buildRankMap(rows){
+    /* 원본 DATA.rows(716종)의 순서 그대로 = score 내림차순 · 동점은 데이터 원래 순서.
+       필터·검색·정렬을 걸어도 이 맵의 순위는 변하지 않는다. */
+    var map = {}, allG = {}, mktG = {US:{}, KR:{}}, mktTot = {US:0, KR:0}, i, r, sc, g, mg;
+    for (i = 0; i < rows.length; i++){
+      r = rows[i]; sc = r.score;
+      g = allG[sc] || (allG[sc] = {lo: i + 1, hi: i + 1, count: 0, syms: []});
+      g.hi = i + 1; g.count++;
+      if (g.syms.length < 7) g.syms.push(r.s);
+      if (r.m === "US" || r.m === "KR") {
+        mktTot[r.m]++;
+        mg = mktG[r.m][sc] || (mktG[r.m][sc] = {lo: 0, hi: 0, count: 0});
+        if (!mg.lo) mg.lo = mktTot[r.m];
+        mg.hi = mktTot[r.m]; mg.count++;
+      }
+    }
+    var mc = {US:0, KR:0};
+    for (i = 0; i < rows.length; i++){
+      r = rows[i]; sc = r.score; g = allG[sc];
+      var ent = {allRank: i + 1, allTotal: rows.length, tieLo: g.lo, tieHi: g.hi, tieCount: g.count,
+                 tieSyms: g.syms.slice(), mkt: r.m, mktRank: null, mktTotal: null,
+                 mktTieLo: null, mktTieHi: null, mktTieCount: null};
+      if (r.m === "US" || r.m === "KR") {
+        mc[r.m]++; mg = mktG[r.m][sc];
+        ent.mktRank = mc[r.m]; ent.mktTotal = mktTot[r.m];
+        ent.mktTieLo = mg.lo; ent.mktTieHi = mg.hi; ent.mktTieCount = mg.count;
+      }
+      map[r.s] = ent;
+    }
+    return map;
+  }
+  function scanMetaOf(rows){
+    var m = (DATA && DATA.meta) || {}, latest = null, i;
+    for (i = 0; i < rows.length; i++){ if (rows[i].ld && (!latest || rows[i].ld > latest)) latest = rows[i].ld; }
+    return {generatedKst: m.generated_kst || "", generatedUtc: m.generated_utc || "", latestLd: latest || ""};
+  }
+  /* ⚠️ 스캔 오래됨 — 기준: 현재 시각 − 스캔 기준 시각(meta.generated_utc) > 24시간.
+     · 스크리너는 주말·공휴일에도 KST 07:00·16:00 하루 두 번 자동 스캔·갱신된다.
+       그래서 주말·휴장만으로는 generated_utc 가 24시간을 넘지 않는다 — 넘었다는 것은 스캔 자동화가
+       멈췄거나 오래된 데이터를 보고 있다는 뜻이다.
+     · 스캔 시각과 마지막 거래일(rows 의 최신 ld)의 차이는 오래됨 판정에 쓰지 않는다 — 주말·휴장이면
+       정상적으로도 24시간을 넘기 때문(예: 12-27 16:04 스캔 · ld 12-24 = 58시간 차이지만 정상). */
+  function scanState(){
+    var utc = SCAN_META && SCAN_META.generatedUtc;
+    var epoch = Date.parse(utc || "");
+    if (!isFinite(epoch)) return {stale:true, ageH:null, reason:"스캔 시각 정보가 없습니다"};
+    var ageH = (Date.now() - epoch) / 3600000;
+    if (ageH > STALE_HOURS) {
+      return {stale:true, ageH:ageH,
+              reason:"스캔 기준 시각(" + (SCAN_META.generatedKst || utc) + ")이 " + ageH.toFixed(1) + "시간 전 — 24시간 초과"};
+    }
+    return {stale:false, ageH:ageH, reason:""};
+  }
+  function staleMini(){ return STALE_STATE && STALE_STATE.stale ? '<span class="stale-mini">⚠️ 스캔 오래됨</span>' : ""; }
+  function mktName(m){ return m === "KR" ? "한국" : "미국"; }
+  function rankText(rm){
+    var s = "전체 " + rm.allRank + "위 / " + rm.allTotal;
+    if (rm.mktRank != null) s += " · " + mktName(rm.mkt) + " " + rm.mktRank + "위 / " + rm.mktTotal;
+    if (rm.tieCount > 1) s += " · 공동 " + rm.tieLo + "~" + rm.tieHi + "위 (동점 " + rm.tieCount + "종)";
+    return s;
+  }
+  function rankHTML(r){
+    var rm = RANKMAP && RANKMAP[r.s];
+    if (!rm) return "";
+    var tieAll = rm.tieSyms.join(", ") + (rm.tieCount > rm.tieSyms.length ? " 외 " + (rm.tieCount - rm.tieSyms.length) + "종" : "");
+    var tip = "동점 " + rm.tieCount + "종" + (rm.tieCount > 1 ? ": " + tieAll : "") + " · 716종 원본 기준(필터·검색 무관) · 스크리너 자체 점수(미검증)";
+    var extra = (rm.tieCount > 1 && rm.tieCount <= 7) ? ' <span class="tiesyms">동점: ' + esc(rm.tieSyms.join(", ")) + '</span>' : "";
+    return '<span class="rankline" title="' + esc(tip) + '" data-rank="' + rm.allRank + '" data-mkt-rank="' + rm.mktRank + '" data-tie="' + rm.tieCount + '">' + rankText(rm) + '</span>' + extra;
+  }
+
   var BENCH_LABEL = {"SPY":"S&P500","QQQ":"NDX100","069500.KS":"KODEX200","^KS11":"KOSPI","^KS200":"KOSPI200"};
   function benchName(sym){ return BENCH_LABEL[sym] || sym || ""; }
   function fmtPx(v, isKR){
@@ -375,7 +464,9 @@
         zoneBadge(r.z) + rsBadge(r) + heatBadge(r) +
       '</div>' +
       '<div class="meta">' +
-        '<span>점수 ' + r.score + '</span>' +
+        rankHTML(r) +
+        '<span class="scoreline"><span>점수 ' + r.score + '</span><span class="unv">스크리너 자체 점수(미검증)</span></span>' +
+        staleMini() +
         (r.blk ? '' : '<span class="up">✅ 비과열</span>') +
         '<span>RSI ' + (r.rsi == null ? "–" : r.rsi.toFixed(1)) + '</span>' +
         '<span>주봉 ' + (r.b1w == null ? "–" : r.b1w + "/3") + '</span>' +
@@ -429,6 +520,9 @@
         (r.vcp_dry ? '<span class="tf vdry">🌵 거래량 마름</span>' : '') +
       '</div>' +
       '<div class="meta">' +
+        rankHTML(r) +
+        '<span class="scoreline"><span>종합 점수 ' + r.score + '</span><span class="unv">스크리너 자체 점수(미검증)</span></span>' +
+        staleMini() +
         '<span class="' + (hi > -5 ? "up" : (hi < -15 ? "down" : "flat")) + '">52주고점 ' + pct(hi) + '</span>' +
         '<span>거래량 ' + xfmt(r.vol_x) + '</span>' +
         '<span>피벗 ' + pct(r.dist_pivot) + '</span>' +
@@ -499,6 +593,7 @@
 
   function renderStocks(){
     if (!DATA) return;
+    STALE_STATE = scanState();
     var rows = DATA.rows.filter(passes).sort(cmp);
     var cnt = "표시 중 " + rows.length.toLocaleString("ko-KR") + " / " +
       DATA.rows.length.toLocaleString("ko-KR") + "종목";
@@ -622,6 +717,14 @@
   /* ---------- 공통 ---------- */
   function summary(){
     var m = DATA.meta, s = m.summary;
+    STALE_STATE = scanState();
+    var _st = STALE_STATE, _ld = (SCAN_META && SCAN_META.latestLd) || "-";
+    var _staleBadge = _st.stale ? '<span class="dot"></span><span class="stalebadge" title="' + esc(_st.reason) + '">⚠️ 스캔 오래됨</span>' : '';
+    var _sb = $("staleBanner");
+    if (_sb) {
+      _sb.classList.toggle("on", !!_st.stale);
+      _sb.innerHTML = _st.stale ? ("⚠️ <b>스캔 오래됨</b> — " + esc(_st.reason) + " · 마지막 거래일 <b>" + esc(_ld) + "</b>. 아래 순위·점수는 오래된 스캔 결과일 수 있어요.") : "";
+    }
     $("sAll").textContent = s.items;
     $("s4").textContent = s.h4_3;
     $("sTop").textContent = s.top;
@@ -644,11 +747,13 @@
         '<span>🚀 돌파 <b>' + (s.vcp_brk == null ? "–" : s.vcp_brk) + '</b></span><span class="dot"></span>' +
         '<span>🎯 대기 <b>' + (s.vcp_set == null ? "–" : s.vcp_set) + '</b></span><span class="dot"></span>' +
         '<span>🧱 정배열 <b>' + (s.vcp_trend == null ? "–" : s.vcp_trend) + '</b></span><span class="dot"></span>' +
-        '<span>⚡ 지수선행 <b>' + (s.rs_lead == null ? "–" : s.rs_lead) + '</b></span>'
+        '<span>⚡ 지수선행 <b>' + (s.rs_lead == null ? "–" : s.rs_lead) + '</b></span>' +
+        '<span class="dot"></span><span>마지막 거래일 <b>' + esc(_ld) + '</b></span>' + _staleBadge
       : '<span>🕒 <b>' + esc(m.generated_kst) + '</b></span><span class="dot"></span>' +
         '<span>✅ 비과열 <b>' + s.cool + '</b></span><span class="dot"></span>' +
         '<span>💪 RS80+ <b>' + (s.rs80 == null ? "–" : s.rs80) + '</b></span><span class="dot"></span>' +
         '<span>🔻 숏 3/3 <b>' + s.short3 + '</b></span>' +
+        '<span class="dot"></span><span>마지막 거래일 <b>' + esc(_ld) + '</b></span>' + _staleBadge +
         missHtml;
     if (miss) {
       var names = [].concat((m.missing.US||[]).map(function(x){return x.symbol;}),
@@ -673,7 +778,10 @@
       '<b>⚡ 지수선행</b> — ' + esc(r.rs_lead || "") + '<br>' +
       '<b>🛡 포착 차이(63일 · 참고)</b> — ' + esc(r.capture || "") + '<br>' +
       '<b>🏹 초입만</b> — ' + esc(r.vcp_entry || "피벗 거리 -3%~+3% 이내이면서 당일 등락률 +5% 미만인 종목만 표시 (이미 급등해 날아간 종목 제외). 다른 칩과 함께 켜거나 단독으로 켤 수 있습니다.") + '<br>' +
-      '<b>🧊 BBW 응축</b> — 최근 10일 BBW(20) / 직전 50일 BBW <= 0.80이면 타이트 베이스(≤0.80). 📉 폭 축소 = 최근 10일 가격폭 / 직전 50일 평균 10일 폭 <= 0.65. 🌵 거래량 마름 = 직전 10일 평균 거래량 <= 0.90x 50일 평균.';
+      '<b>🧊 BBW 응축</b> — 최근 10일 BBW(20) / 직전 50일 BBW <= 0.80이면 타이트 베이스(≤0.80). 📉 폭 축소 = 최근 10일 가격폭 / 직전 50일 평균 10일 폭 <= 0.65. 🌵 거래량 마름 = 직전 10일 평균 거래량 <= 0.90x 50일 평균.<br><br>' +
+      '<b>순위</b> — 716종 원본(필터·검색 전) 종합 점수 내림차순 · 동점은 스캔 데이터 순서 그대로의 위치이며 <b>공동 A~B위 (동점 N종)</b>로 함께 표시. 시장 순위 = 미국(516종)·한국(200종) 각각 안에서의 위치. 필터·검색·정렬을 걸어도 순위는 변하지 않는다.<br>' +
+      '<b>스크리너 자체 점수(미검증)</b> — 백테스트·검증을 거치지 않은 스크리너 자체 종합 점수다.<br>' +
+      '<b>⚠️ 스캔 오래됨</b> — 현재 시각과 스캔 기준 시각(meta.generated_utc)의 차이가 24시간을 넘을 때 표시. 스캔은 주말·휴장에도 하루 두 번(07:00·16:00 KST) 갱신되므로 주말·휴장만으로는 뜨지 않는다(스캔 시각과 마지막 거래일 ld의 차이는 판정에 쓰지 않음).';
     $("foot").innerHTML = "SCR 스크리너 " + esc(m.version || "v1.3") + " · 데이터: Yahoo Finance · 마지막 스캔 " +
       esc(m.generated_kst) + " · GitHub Actions 자동 스캔 (KST 07:00 · 16:00)";
     document.title = "SCR 스크리너 · " + s.items + "종목 · " + m.generated_kst;
@@ -746,7 +854,10 @@
   });
 
   function boot(d){
-    DATA = d; summary(); renderStocks();
+    DATA = d;
+    RANKMAP = buildRankMap(d.rows || []);
+    SCAN_META = scanMetaOf(d.rows || []);
+    summary(); renderStocks();
     return fetch("history.json?t=" + Date.now(), {cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(h){ HIST = h; })
